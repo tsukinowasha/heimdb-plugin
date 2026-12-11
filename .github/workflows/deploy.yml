@@ -1,0 +1,47 @@
+name: Deploy to WordPress.org
+
+# GitHub でリリース（タグ 0.3.2 など。プレリリースは除く）を公開すると、WordPress.org の SVN の trunk と tags/<版> に配る。
+# 配るファイルは .distignore で決める。一覧に出す画像（アイコン、バナー）は .wordpress-org/ に置く。
+# リポジトリの secrets に SVN_USERNAME（WordPress.org のユーザー名）と SVN_PASSWORD（プロフィールの Account & Security で作る
+# SVN 用のパスワード。ログインのパスワードではない）が要る。最初の版は ZIP で申請し、承認されてから使う（slug は heimdb）。
+# 同じ版を配り直すことはしない（SVN に tags/<版> があれば何もしない）。readme.txt だけを直すときも、版を上げる。
+on:
+  release:
+    types: [released]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy ${{ github.event.release.tag_name }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+
+      # タグ、heimdb.php の Version、readme.txt の Stable tag がそろっていなければ配らない（先頭の v は省ける）
+      - name: Check the version
+        id: version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          header=$(sed -n 's/^ \* Version: *//p' heimdb.php)
+          constant=$(sed -n "s/^define( 'HEIMDB_PLUGIN_VERSION', '\(.*\)' );/\1/p" heimdb.php)
+          stable=$(sed -n 's/^Stable tag: *//p' readme.txt)
+          echo "tag=$tag header=$header constant=$constant stable=$stable"
+          if [ "$tag" != "$header" ] || [ "$tag" != "$constant" ] || [ "$tag" != "$stable" ]; then
+            echo "::error::The tag, the Version header, HEIMDB_PLUGIN_VERSION and the Stable tag must be the same"
+            exit 1
+          fi
+          echo "version=$tag" >> "$GITHUB_OUTPUT"
+
+      # secrets を渡すので、動くタグ（stable）ではなくコミットで固定する（2.3.0）
+      - uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: heimdb
+          VERSION: ${{ steps.version.outputs.version }}

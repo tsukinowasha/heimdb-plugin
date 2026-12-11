@@ -42,7 +42,7 @@ class Admin {
 			return;
 		}
 		// バージョンにファイルの更新時刻を足して、直した CSS と JS がキャッシュで隠れないようにする。
-		$ver = fn( string $file ) => HEIMDB_PLUGIN_VERSION . '.' . (int) @filemtime( HEIMDB_PLUGIN_DIR . '/' . $file );
+		$ver = fn( string $file ) => HEIMDB_PLUGIN_VERSION . '.' . (int) ( file_exists( HEIMDB_PLUGIN_DIR . '/' . $file ) ? filemtime( HEIMDB_PLUGIN_DIR . '/' . $file ) : 0 );
 		wp_enqueue_style( 'heimdb-admin', plugins_url( 'assets/admin.css', HEIMDB_PLUGIN_FILE ), array(), $ver( 'assets/admin.css' ) );
 		wp_enqueue_script( 'heimdb-admin', plugins_url( 'assets/admin.js', HEIMDB_PLUGIN_FILE ), array(), $ver( 'assets/admin.js' ), true );
 	}
@@ -295,7 +295,7 @@ class Admin {
 		if ( 'tables' === $scope ) {
 			$tables = array_filter( array_map( 'trim', (array) ( $p['tables'] ?? array() ) ) );
 			if ( ! $tables ) {
-				throw new Error( __( 'Choose the tables to restore.', 'heimdb' ) );
+				throw new Error( __( 'Choose the tables to restore.', 'heimdb' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plain text; escaped where it is printed.
 			}
 			return implode( ',', $tables );
 		}
@@ -345,12 +345,29 @@ class Admin {
 		return $message;
 	}
 
+	/**
+	 * 画面の GET の引数（表示するブランチ、表、時刻など）。読むだけの画面なので nonce は付けない（書き換える操作は POST で、handle が nonce と権限を確かめる）。
+	 */
+	private static function arg( string $name, string $default = '' ): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only view parameters; operations are POSTed and checked by handle().
+		return isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ? sanitize_text_field( wp_unslash( $_GET[ $name ] ) ) : $default;
+	}
+
+	/**
+	 * 行の名前（`ID=1`、`option_name=blogname` など）の GET の引数。主キーの値をそのまま使うので、sanitize_text_field で変えない
+	 * （SQL には quote して渡し、画面には esc_html して出す）。
+	 */
+	private static function arg_raw( string $name ): string {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only view parameter; a row key is used as is (quoted for SQL, escaped on output).
+		return isset( $_GET[ $name ] ) && is_string( $_GET[ $name ] ) ? wp_unslash( $_GET[ $name ] ) : '';
+	}
+
 	// ================================================================ 画面: ブランチ
 
 	public static function page_branches(): void {
-		$branch = isset( $_GET['branch'] ) ? sanitize_text_field( wp_unslash( $_GET['branch'] ) ) : '';
-		$table  = isset( $_GET['table'] ) ? sanitize_text_field( wp_unslash( $_GET['table'] ) ) : '';
-		$id     = isset( $_GET['id'] ) ? wp_unslash( (string) $_GET['id'] ) : '';
+		$branch = self::arg( 'branch' );
+		$table  = self::arg( 'table' );
+		$id     = self::arg_raw( 'id' );
 
 		echo '<div class="wrap heimdb">';
 		if ( ! self::header_and_check() ) {
@@ -466,7 +483,7 @@ class Admin {
 			echo '<p><a class="button" href="' . esc_url( self::url( self::PAGE_TIME, array( 'branch' => $name ) ) ) . '">' . esc_html__( 'Time travel', 'heimdb' ) . '</a></p>';
 			return;
 		}
-		$show_all = ! empty( $_GET['all'] );
+		$show_all = ! empty( self::arg( 'all' ) );
 		$rows     = $client->branch_diff( $name );
 		$status   = array_values( array_filter( $rows, fn( $r ) => '*' === $r['table_name'] ) );
 		$tables   = array_values( array_filter( $rows, fn( $r ) => '*' !== $r['table_name'] ) );
@@ -645,8 +662,8 @@ class Admin {
 	private static function view_row_diff( string $branch, string $table ): void {
 		$client = Client::instance();
 		$b      = $client->branch( $branch );
-		$filter = isset( $_GET['action'] ) ? sanitize_key( wp_unslash( $_GET['action'] ) ) : '';
-		$paged  = max( 1, isset( $_GET['paged'] ) ? (int) $_GET['paged'] : 1 );
+		$filter = sanitize_key( self::arg( 'action' ) );
+		$paged  = max( 1, (int) self::arg( 'paged', '1' ) );
 		$rows   = $client->branch_diff( $branch, $table );
 
 		$counts = array();
@@ -744,7 +761,7 @@ class Admin {
 		$ours    = $hidden ? null : $client->row( $branch, $table, $id );
 		// ブランチのユーザーは親を読めない。主キーのない表の行は誰も 1 行を引けない（どちらも、値は差分の conflict_values の競合した列だけ）。
 		$theirs  = $bu || $hidden ? null : $client->row( $parent, $table, $id );
-		$base    = $bu || $hidden ? null : $client->row( $parent, $table, $id, ( Time::parse( (string) $b['forked_at'] ) ?? throw new Error( sprintf( /* translators: %s: time from HeimDB */ __( 'Cannot read the fork time "%s".', 'heimdb' ), $b['forked_at'] ) ) )->format( 'Y-m-d H:i:s.uP' ) );
+		$base    = $bu || $hidden ? null : $client->row( $parent, $table, $id, ( Time::parse( (string) $b['forked_at'] ) ?? throw new Error( sprintf( /* translators: %s: time from HeimDB */ __( 'Cannot read the fork time "%s".', 'heimdb' ), $b['forked_at'] ) ) )->format( 'Y-m-d H:i:s.uP' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Plain text; escaped where it is printed.
 		$diff    = null;
 		foreach ( $client->branch_diff( $branch, $table ) as $r ) {
 			if ( $r['id'] === $id ) {
@@ -780,7 +797,7 @@ class Admin {
 			echo '<p>' . esc_html__( 'This row is no longer in the diff (it may have been merged or changed back).', 'heimdb' ) . '</p>';
 		}
 
-		$highlight = array_filter( explode( ',', (string) ( $diff['columns'] ?? ( $_GET['columns'] ?? '' ) ) ) );
+		$highlight = array_filter( explode( ',', (string) ( $diff['columns'] ?? self::arg( 'columns' ) ) ) );
 		if ( $hidden ) {
 			$note = '' !== (string) ( $diff['conflict_values'] ?? '' )
 				? __( 'This table has no primary key, so its rows are named by a hidden row ID that SQL cannot look up. Only the current values of the conflicting columns are shown.', 'heimdb' )
@@ -860,12 +877,12 @@ class Admin {
 			return;
 		}
 		$client = Client::instance();
-		$branch = isset( $_GET['branch'] ) ? sanitize_text_field( wp_unslash( $_GET['branch'] ) ) : Client::site_branch();
-		$at_in  = isset( $_GET['at'] ) ? sanitize_text_field( wp_unslash( $_GET['at'] ) ) : '';
-		$tables = isset( $_GET['tables'] ) ? sanitize_text_field( wp_unslash( $_GET['tables'] ) ) : '';
-		$do     = isset( $_GET['do'] ) ? sanitize_key( wp_unslash( $_GET['do'] ) ) : '';
-		$table  = isset( $_GET['table'] ) ? sanitize_text_field( wp_unslash( $_GET['table'] ) ) : '';
-		$id     = isset( $_GET['id'] ) ? wp_unslash( (string) $_GET['id'] ) : '';
+		$branch = self::arg( 'branch', Client::site_branch() );
+		$at_in  = self::arg( 'at' );
+		$tables = self::arg( 'tables' );
+		$do     = sanitize_key( self::arg( 'do' ) );
+		$table  = self::arg( 'table' );
+		$id     = self::arg_raw( 'id' );
 
 		try {
 			$client->branch( $branch );
@@ -1056,6 +1073,17 @@ class Admin {
 	// ================================================================ 画面: 状態
 
 	public static function page_status(): void {
+		try {
+			self::view_status();
+		} catch ( Error $e ) {
+			// check() の後でも、つながらなくなれば Error になる（ほかの画面と同じく、案内にする）。
+			self::flash();
+			self::notice( 'error', self::error_message( $e ) );
+			echo '</div>';
+		}
+	}
+
+	private static function view_status(): void {
 		echo '<div class="wrap heimdb">';
 		echo '<h1>' . esc_html__( 'HeimDB status', 'heimdb' ) . '</h1>';
 		self::flash();
@@ -1177,7 +1205,7 @@ class Admin {
 			self::setup_help();
 			return false;
 		}
-		if ( 'main' !== Client::site_branch() && empty( $_GET['branch'] ) ) {
+		if ( 'main' !== Client::site_branch() && '' === self::arg( 'branch' ) ) {
 			/* translators: %s: branch */
 			self::notice( 'warning', sprintf( __( 'This site is running on branch %s, not production.', 'heimdb' ), Client::site_branch() ) );
 		}
@@ -1387,7 +1415,7 @@ class Admin {
 	 * POST の form を開く（nonce、操作、戻り先）。
 	 */
 	private static function form_open( string $op, string $attrs = '', ?string $redirect = null, string $class = '' ): void {
-		$redirect = $redirect ?? ( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( (string) $_SERVER['REQUEST_URI'] ) : admin_url() );
+		$redirect = $redirect ?? ( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : admin_url() );
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="' . esc_attr( $class ) . '" ' . $attrs . '>'; // phpcs:ignore WordPress.Security.EscapeOutput -- $attrs is built by confirm_attr.
 		echo '<input type="hidden" name="action" value="' . esc_attr( self::ACTION ) . '"><input type="hidden" name="op" value="' . esc_attr( $op ) . '">';
 		echo '<input type="hidden" name="redirect_to" value="' . esc_attr( remove_query_arg( array( 'paged' ), $redirect ) ) . '">';

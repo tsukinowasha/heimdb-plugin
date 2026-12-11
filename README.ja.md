@@ -156,6 +156,8 @@ docker run --rm -v "$PWD:/app:ro" wordpress:cli-php8.4 sh /app/tests/i18n-check.
 
 GitHub Actions（`.github/workflows/ci.yml`）は、push と pull request で、この 3 つ（単体テストは PHP 8.2、8.4、8.5 で、E2E は HeimDB 0.3.0、0.3.1、0.3.2 で）を流す。
 
+リリースするときは、`heimdb.php`（`Version` のヘッダーと `HEIMDB_PLUGIN_VERSION`）と `readme.txt`（`Stable tag` と変更履歴）の版を上げてから、版をタグ（`0.3.2`）にした GitHub のリリースを公開する。`.github/workflows/deploy.yml` が版のそろいを確かめて、WordPress.org のプラグインディレクトリに配る（secrets の `SVN_USERNAME` は WordPress.org のユーザー名、`SVN_PASSWORD` はプロフィールの Account & Security で作る SVN 用のパスワードで、ログインのパスワードではない）。最初の版は ZIP で申請し、承認されてからこのワークフローを使う。SVN にある版は配り直さないので、`readme.txt` だけを直すときも版を上げる。プラグインディレクトリに配らないファイルは `.distignore` に、アイコンとバナーは `.wordpress-org/` に置く。
+
 翻訳（日本語）は `languages/` にある。`heimdb-ja.po` が元で、`.mo` と `.l10n.php`（WordPress 6.5 から）はそこから作る。HeimDB の結果の語（`changed`、`restore rows` などの状態）は画面で訳すが、`detail` の説明文は HeimDB の原文のまま出す。文言を変えたら、次で作り直す。
 
 ```sh
@@ -171,4 +173,4 @@ docker compose -f dev/compose.yaml run --rm -T -v "$PWD/languages:/out" --entryp
 
 ## ライセンス
 
-[Apache License 2.0](LICENSE)。Copyright 2026 Tsukinowa Inc.
+[GNU General Public License v2.0 以降](LICENSE)。Copyright 2026 Tsukinowa Inc.

@@ -3,6 +3,9 @@ namespace Heimdb;
 
 defined( 'ABSPATH' ) || exit;
 
+// Heimdb\Error のメッセージは、ただの文字列（HTML ではない）。画面では esc_html して出し（Admin::notice、flash）、wp-cli ではそのまま出す。
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Error messages are plain text, escaped with esc_html() where the admin screens print them.
+
 /**
  * 時刻の変換。
  *

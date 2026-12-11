@@ -3,6 +3,9 @@ namespace Heimdb;
 
 defined( 'ABSPATH' ) || exit;
 
+// Heimdb\Error のメッセージは、ただの文字列（HTML ではない）。画面では esc_html して出し（Admin::notice、flash）、wp-cli ではそのまま出す。
+// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Error messages are plain text, escaped with esc_html() where the admin screens print them.
+
 /**
  * HeimDB の手続き（`CALL heimdb_*`）を呼ぶ。
  *
@@ -96,12 +99,19 @@ class Client {
 			$hostname = "[$hostname]";
 		}
 
+		// $wpdb（別のインスタンスでも）は使えない。手続きは結果の集合を複数返すので、残りを読み切らないと次の文が
+		// "Commands out of sync" になる（wpdb は最初の集合しか読まない）。拒否の分岐にはエラー番号（Error::BRANCHES_EXIST など）が
+		// 要るが、wpdb は文字列（last_error）しか返さない。つなげないと wp_die で止まることもある。
+		// phpcs:disable WordPress.DB.RestrictedFunctions -- A second connection as the HeimDB administrator; see the comment above.
 		$mysqli = mysqli_init();
 		$mysqli->options( MYSQLI_OPT_CONNECT_TIMEOUT, 5 );
 		$flags = defined( 'MYSQL_CLIENT_FLAGS' ) ? MYSQL_CLIENT_FLAGS : 0;
+		// phpcs:enable WordPress.DB.RestrictedFunctions
 		try {
 			// 接続中のデータベースは、サイトのもの（ブランチのユーザーの手続きは、接続中のブランチだけを対象にする）。
-			$ok = @$mysqli->real_connect( $hostname, $user, $password, (string) DB_NAME, $port ? (int) $port : null, $socket, $flags );
+			// つなげないときは、PHP の警告を出さずに、下で Error にして画面と wp-cli に出す（ホスト名が引けないと、mysqlnd は
+			// 例外のモードでも警告を出す）。
+			$ok = @$mysqli->real_connect( $hostname, $user, $password, (string) DB_NAME, $port ? (int) $port : null, $socket, $flags ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- The failure is reported as Heimdb\Error below.
 		} catch ( \mysqli_sql_exception $e ) {
 			throw $this->connect_error( $e->getMessage(), (int) $e->getCode() );
 		}

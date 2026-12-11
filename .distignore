@@ -1,0 +1,12 @@
+# WordPress.org に配る ZIP（wp dist-archive、SVN への配信）から外すもの
+/.git
+/.github
+/.distignore
+/.gitignore
+/dev
+/tests
+/CONTRIBUTING.md
+/SECURITY.md
+/README.md
+/README.ja.md
+/.wordpress-org

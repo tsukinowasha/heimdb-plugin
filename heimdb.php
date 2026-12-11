@@ -7,8 +7,8 @@
  * Requires at least: 6.0
  * Requires PHP:      8.2
  * Author:            Tsukinowa Inc.
- * License:           Apache-2.0
- * License URI:       https://www.apache.org/licenses/LICENSE-2.0
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       heimdb
  * Domain Path:       /languages
  */
@@ -60,15 +60,15 @@ add_action(
 	100
 );
 
-add_action( 'admin_head', 'heimdb_admin_bar_style' );
-add_action( 'wp_head', 'heimdb_admin_bar_style' );
+add_action( 'admin_enqueue_scripts', 'heimdb_admin_bar_style' );
+add_action( 'wp_enqueue_scripts', 'heimdb_admin_bar_style' );
 
 /**
- * 管理バーのブランチの表示。本番以外は目立たせる（管理画面でもサイトの表のページでも）。
+ * 管理バーのブランチの表示。本番以外は目立たせる（管理画面でもサイトの表のページでも）。管理バーの CSS に足す。
  */
 function heimdb_admin_bar_style(): void {
 	if ( is_admin_bar_showing() && current_user_can( heimdb_capability() ) ) {
-		echo '<style>#wpadminbar .heimdb-branch > .ab-item{background:#b32d2e;color:#fff}#wpadminbar .heimdb-branch .ab-icon:before{color:#fff}</style>';
+		wp_add_inline_style( 'admin-bar', '#wpadminbar .heimdb-branch > .ab-item{background:#b32d2e;color:#fff}#wpadminbar .heimdb-branch .ab-icon:before{color:#fff}' );
 	}
 }
 

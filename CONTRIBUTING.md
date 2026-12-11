@@ -31,4 +31,4 @@ For anything larger than a small fix, open an issue first so we can agree on the
 
 ## License
 
-By contributing, you agree that your contributions are licensed under the [Apache License 2.0](LICENSE).
+By contributing, you agree that your contributions are licensed under the [GNU General Public License v2.0 or later](LICENSE).

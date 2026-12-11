@@ -1,5 +1,5 @@
 # Copyright (C) 2026 Tsukinowa Inc.
-# This file is distributed under the Apache-2.0.
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: HeimDB 0.3.2\n"
@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-25T14:20:00+00:00\n"
+"POT-Creation-Date: 2026-11-27T11:34:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: heimdb\n"
 
 #. Plugin Name of the plugin
 #: heimdb.php
-#: includes/class-admin.php:1411
+#: includes/class-admin.php:1439
 msgid "HeimDB"
 msgstr ""
 
@@ -42,22 +42,22 @@ msgid "HeimDB branch: %s"
 msgstr ""
 
 #: includes/class-admin.php:35
-#: includes/class-admin.php:383
-#: includes/class-admin.php:1411
+#: includes/class-admin.php:400
+#: includes/class-admin.php:1439
 msgid "Branches"
 msgstr ""
 
 #: includes/class-admin.php:36
-#: includes/class-admin.php:418
-#: includes/class-admin.php:466
-#: includes/class-admin.php:880
-#: includes/class-admin.php:1022
+#: includes/class-admin.php:435
+#: includes/class-admin.php:483
+#: includes/class-admin.php:897
+#: includes/class-admin.php:1039
 msgid "Time travel"
 msgstr ""
 
 #: includes/class-admin.php:37
-#: includes/class-admin.php:615
-#: includes/class-admin.php:1544
+#: includes/class-admin.php:632
+#: includes/class-admin.php:1572
 msgid "Status"
 msgstr ""
 
@@ -287,1000 +287,1000 @@ msgstr ""
 msgid "HeimDB procedures need an administrator. Set HEIMDB_ADMIN_USER and HEIMDB_ADMIN_PASSWORD in wp-config.php."
 msgstr ""
 
-#: includes/class-admin.php:388
-#: includes/class-admin.php:694
-#: includes/class-admin.php:912
-#: includes/class-admin.php:1332
+#: includes/class-admin.php:405
+#: includes/class-admin.php:711
+#: includes/class-admin.php:929
+#: includes/class-admin.php:1360
 msgid "Branch"
 msgstr ""
 
-#: includes/class-admin.php:389
-#: includes/class-admin.php:435
-#: includes/class-admin.php:695
-#: includes/class-admin.php:1333
+#: includes/class-admin.php:406
+#: includes/class-admin.php:452
+#: includes/class-admin.php:712
+#: includes/class-admin.php:1361
 msgid "Parent"
 msgstr ""
 
-#: includes/class-admin.php:390
+#: includes/class-admin.php:407
 msgid "Forked at"
 msgstr ""
 
-#: includes/class-admin.php:391
+#: includes/class-admin.php:408
 msgid "Database"
 msgstr ""
 
-#: includes/class-admin.php:392
-#: includes/class-admin.php:446
-#: includes/class-admin.php:577
+#: includes/class-admin.php:409
+#: includes/class-admin.php:463
+#: includes/class-admin.php:594
 msgid "Size"
 msgstr ""
 
-#: includes/class-admin.php:393
-#: includes/class-admin.php:444
-#: includes/class-admin.php:574
+#: includes/class-admin.php:410
+#: includes/class-admin.php:461
+#: includes/class-admin.php:591
 msgid "Limits"
 msgstr ""
 
-#: includes/class-admin.php:401
+#: includes/class-admin.php:418
 msgid "production"
 msgstr ""
 
-#: includes/class-admin.php:406
+#: includes/class-admin.php:423
 msgid "this site"
 msgstr ""
 
-#: includes/class-admin.php:416
+#: includes/class-admin.php:433
 msgid "Diff & merge"
 msgstr ""
 
-#: includes/class-admin.php:425
+#: includes/class-admin.php:442
 msgid "Create a branch"
 msgstr ""
 
-#: includes/class-admin.php:426
+#: includes/class-admin.php:443
 msgid "A branch is a writable copy of its parent, made instantly without copying data. It appears as the database <production>@<name>."
 msgstr ""
 
-#: includes/class-admin.php:430
-#: includes/class-admin.php:1052
+#: includes/class-admin.php:447
+#: includes/class-admin.php:1069
 msgid "Name"
 msgstr ""
 
-#: includes/class-admin.php:432
+#: includes/class-admin.php:449
 msgid "Lowercase letters, digits, \"_\" and \"-\"."
 msgstr ""
 
-#: includes/class-admin.php:439
+#: includes/class-admin.php:456
 msgid "From the point in time"
 msgstr ""
 
-#: includes/class-admin.php:441
+#: includes/class-admin.php:458
 msgid "Leave empty to branch from now. A past time must be within the retention period."
 msgstr ""
 
-#: includes/class-admin.php:447
-#: includes/class-admin.php:578
+#: includes/class-admin.php:464
+#: includes/class-admin.php:595
 msgid "Statement time"
 msgstr ""
 
-#: includes/class-admin.php:448
+#: includes/class-admin.php:465
 msgid "Optional. Keeps a staging site from using up the disk and time of production."
 msgstr ""
 
-#: includes/class-admin.php:452
-#: includes/class-admin.php:1053
+#: includes/class-admin.php:469
+#: includes/class-admin.php:1070
 msgid "Create branch"
 msgstr ""
 
 #. translators: %s: branch
-#: includes/class-admin.php:465
+#: includes/class-admin.php:482
 #, php-format
 msgid "%s has no parent to merge into."
 msgstr ""
 
 #. translators: 1: branch, 2: parent
-#: includes/class-admin.php:480
+#: includes/class-admin.php:497
 #, php-format
 msgid "%1$s → %2$s"
 msgstr ""
 
 #. translators: 1: database, 2: database user
-#: includes/class-admin.php:484
+#: includes/class-admin.php:501
 #, php-format
 msgid "Database %1$s · connected as the branch user %2$s"
 msgstr ""
 
 #. translators: 1: time, 2: database, 3: size
-#: includes/class-admin.php:487
+#: includes/class-admin.php:504
 #, php-format
 msgid "Forked at %1$s · database %2$s · %3$s"
 msgstr ""
 
-#: includes/class-admin.php:497
+#: includes/class-admin.php:514
 msgid "Changes to merge"
 msgstr ""
 
-#: includes/class-admin.php:499
+#: includes/class-admin.php:516
 msgid "Nothing to merge: the branch has no changes against its parent."
 msgstr ""
 
-#: includes/class-admin.php:505
+#: includes/class-admin.php:522
 msgid "Hide unchanged tables"
 msgstr ""
 
 #. translators: %d: number of tables
-#: includes/class-admin.php:507
+#: includes/class-admin.php:524
 #, php-format
 msgid "Show %d unchanged tables"
 msgstr ""
 
-#: includes/class-admin.php:511
+#: includes/class-admin.php:528
 msgid "Show every row"
 msgstr ""
 
-#: includes/class-admin.php:517
+#: includes/class-admin.php:534
 msgid "Merge"
 msgstr ""
 
 #. translators: %d: number of conflicts
-#: includes/class-admin.php:520
+#: includes/class-admin.php:537
 #, php-format
 msgid "%d unresolved conflict. Decide which side to keep for each row before merging."
 msgid_plural "%d unresolved conflicts. Decide which side to keep for each row before merging."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin.php:521
+#: includes/class-admin.php:538
 msgid "Review conflicts"
 msgstr ""
 
-#: includes/class-admin.php:524
+#: includes/class-admin.php:541
 msgid "Keep the branch for all"
 msgstr ""
 
-#: includes/class-admin.php:525
+#: includes/class-admin.php:542
 msgid "Keep the parent for all"
 msgstr ""
 
 #. translators: %d: number of conflicts
-#: includes/class-admin.php:530
+#: includes/class-admin.php:547
 #, php-format
 msgid "%d conflict resolved."
 msgid_plural "%d conflicts resolved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-admin.php:533
+#: includes/class-admin.php:550
 msgid "An administrator merges from the production site. The resolutions recorded here are used by that merge, with who recorded them and when. If a value changes after you record a resolution, decide again."
 msgstr ""
 
-#: includes/class-admin.php:538
+#: includes/class-admin.php:555
 msgid "The merge is a single commit; on failure nothing is written. Writes to the parent wait while it runs. Comments and users stay as they are on the parent."
 msgstr ""
 
-#: includes/class-admin.php:542
-#: includes/class-admin.php:569
+#: includes/class-admin.php:559
+#: includes/class-admin.php:586
 msgid "Dry run"
 msgstr ""
 
 #. translators: 1: branch, 2: parent
-#: includes/class-admin.php:543
+#: includes/class-admin.php:560
 #, php-format
 msgid "Merge %1$s into %2$s?"
 msgstr ""
 
 #. translators: %s: parent
-#: includes/class-admin.php:546
+#: includes/class-admin.php:563
 #, php-format
 msgid "Merge into %s"
 msgstr ""
 
 #. translators: %s: parent
-#: includes/class-admin.php:554
+#: includes/class-admin.php:571
 #, php-format
 msgid "Pull in changes from %s"
 msgstr ""
 
 #. translators: %s: parent
-#: includes/class-admin.php:556
+#: includes/class-admin.php:573
 #, php-format
 msgid "Brings the latest of %s into this branch in one commit, such as other branches merged while this one was in review. Changes on this branch that were not merged are kept. Comments, users, environment options (siteurl, home, ...), tables excluded from merges and files are not copied; to get the comments and users, recreate the branch (HeimDB 0.3.1 and earlier copy comments and users)."
 msgstr ""
 
-#: includes/class-admin.php:558
+#: includes/class-admin.php:575
 msgid "Pulling in clears the resolutions recorded on this branch. Decide the conflicts again before merging."
 msgstr ""
 
 #. translators: 1: parent, 2: branch
-#: includes/class-admin.php:561
+#: includes/class-admin.php:578
 #, php-format
 msgid "Pull in the changes of %1$s into %2$s?"
 msgstr ""
 
-#: includes/class-admin.php:563
+#: includes/class-admin.php:580
 msgid "When both sides changed the same column"
 msgstr ""
 
-#: includes/class-admin.php:564
+#: includes/class-admin.php:581
 msgid "refuse (write nothing)"
 msgstr ""
 
-#: includes/class-admin.php:565
+#: includes/class-admin.php:582
 msgid "keep the branch"
 msgstr ""
 
-#: includes/class-admin.php:566
+#: includes/class-admin.php:583
 msgid "take the parent"
 msgstr ""
 
-#: includes/class-admin.php:570
+#: includes/class-admin.php:587
 msgid "Pull in"
 msgstr ""
 
-#: includes/class-admin.php:579
+#: includes/class-admin.php:596
 msgid "Empty means no limit."
 msgstr ""
 
-#: includes/class-admin.php:580
+#: includes/class-admin.php:597
 msgid "Save limits"
 msgstr ""
 
-#: includes/class-admin.php:583
+#: includes/class-admin.php:600
 msgid "Database user for the branch site"
 msgstr ""
 
 #. translators: %s: database name
-#: includes/class-admin.php:585
+#: includes/class-admin.php:602
 #, php-format
 msgid "Creates (or updates) a user that can use only %s. Even if the staging site is compromised, production is out of reach."
 msgstr ""
 
-#: includes/class-admin.php:588
+#: includes/class-admin.php:605
 msgid "User"
 msgstr ""
 
-#: includes/class-admin.php:589
+#: includes/class-admin.php:606
 msgid "Password"
 msgstr ""
 
-#: includes/class-admin.php:589
+#: includes/class-admin.php:606
 msgid "generate"
 msgstr ""
 
-#: includes/class-admin.php:590
+#: includes/class-admin.php:607
 msgid "Max connections"
 msgstr ""
 
-#: includes/class-admin.php:591
+#: includes/class-admin.php:608
 msgid "Empty: 20 for a new user; an existing user keeps its password and max connections."
 msgstr ""
 
-#: includes/class-admin.php:592
+#: includes/class-admin.php:609
 msgid "Grant"
 msgstr ""
 
-#: includes/class-admin.php:597
+#: includes/class-admin.php:614
 msgid "Delete"
 msgstr ""
 
-#: includes/class-admin.php:599
+#: includes/class-admin.php:616
 msgid "This site runs on this branch, so it cannot be deleted from here. Delete it from the production site or with wp-cli there."
 msgstr ""
 
 #. translators: %s: branch
-#: includes/class-admin.php:602
+#: includes/class-admin.php:619
 #, php-format
 msgid "Delete branch %s? Its changes that were not merged are lost."
 msgstr ""
 
-#: includes/class-admin.php:604
+#: includes/class-admin.php:621
 msgid "Delete this branch"
 msgstr ""
 
-#: includes/class-admin.php:614
-#: includes/class-admin.php:692
-#: includes/class-admin.php:941
-#: includes/class-admin.php:1541
-#: includes/class-admin.php:1542
+#: includes/class-admin.php:631
+#: includes/class-admin.php:709
+#: includes/class-admin.php:958
+#: includes/class-admin.php:1569
+#: includes/class-admin.php:1570
 msgid "Table"
 msgstr ""
 
-#: includes/class-admin.php:616
+#: includes/class-admin.php:633
 msgid "Rows the merge inserts into the parent"
 msgstr ""
 
-#: includes/class-admin.php:617
+#: includes/class-admin.php:634
 msgid "Rows the merge updates in the parent"
 msgstr ""
 
-#: includes/class-admin.php:618
+#: includes/class-admin.php:635
 msgid "Rows the merge deletes from the parent"
 msgstr ""
 
-#: includes/class-admin.php:619
-#: includes/class-admin.php:1549
+#: includes/class-admin.php:636
+#: includes/class-admin.php:1577
 msgid "Skipped"
 msgstr ""
 
-#: includes/class-admin.php:620
-#: includes/class-admin.php:1550
+#: includes/class-admin.php:637
+#: includes/class-admin.php:1578
 msgid "Conflicts"
 msgstr ""
 
-#: includes/class-admin.php:621
-#: includes/class-admin.php:1551
+#: includes/class-admin.php:638
+#: includes/class-admin.php:1579
 msgid "Resolved"
 msgstr ""
 
-#: includes/class-admin.php:622
-#: includes/class-admin.php:1552
+#: includes/class-admin.php:639
+#: includes/class-admin.php:1580
 msgid "Warnings"
 msgstr ""
 
-#: includes/class-admin.php:623
-#: includes/class-admin.php:698
-#: includes/class-admin.php:941
-#: includes/class-admin.php:1553
+#: includes/class-admin.php:640
+#: includes/class-admin.php:715
+#: includes/class-admin.php:958
+#: includes/class-admin.php:1581
 msgid "Detail"
 msgstr ""
 
 #. translators: 1: table, 2: branch, 3: parent
-#: includes/class-admin.php:662
-#: includes/class-admin.php:664
+#: includes/class-admin.php:679
+#: includes/class-admin.php:681
 msgid "All tables"
 msgstr ""
 
 #. translators: 1: table, 2: branch, 3: parent
-#: includes/class-admin.php:664
+#: includes/class-admin.php:681
 #, php-format
 msgid "%1$s: %2$s → %3$s"
 msgstr ""
 
-#: includes/class-admin.php:669
+#: includes/class-admin.php:686
 msgid "All"
 msgstr ""
 
 #. translators: %s: table
-#: includes/class-admin.php:679
+#: includes/class-admin.php:696
 #, php-format
 msgid "Keep the branch for all conflicts in %s"
 msgstr ""
 
 #. translators: %s: table
-#: includes/class-admin.php:681
+#: includes/class-admin.php:698
 #, php-format
 msgid "Keep the parent for all conflicts in %s"
 msgstr ""
 
-#: includes/class-admin.php:686
+#: includes/class-admin.php:703
 msgid "No rows."
 msgstr ""
 
-#: includes/class-admin.php:693
-#: includes/class-admin.php:941
+#: includes/class-admin.php:710
+#: includes/class-admin.php:958
 msgid "Row"
 msgstr ""
 
-#: includes/class-admin.php:696
+#: includes/class-admin.php:713
 msgid "Merge does"
 msgstr ""
 
-#: includes/class-admin.php:697
-#: includes/class-admin.php:941
+#: includes/class-admin.php:714
+#: includes/class-admin.php:958
 msgid "Columns"
 msgstr ""
 
-#: includes/class-admin.php:699
+#: includes/class-admin.php:716
 msgid "Resolution"
 msgstr ""
 
 #. translators: %s: time from HeimDB
-#: includes/class-admin.php:747
+#: includes/class-admin.php:764
 #, php-format
 msgid "Cannot read the fork time \"%s\"."
 msgstr ""
 
-#: includes/class-admin.php:767
+#: includes/class-admin.php:784
 msgid "Merge does:"
 msgstr ""
 
-#: includes/class-admin.php:773
+#: includes/class-admin.php:790
 msgid "Which value should the merge keep?"
 msgstr ""
 
-#: includes/class-admin.php:774
+#: includes/class-admin.php:791
 msgid "Only the conflicting columns are decided here. Columns changed only on the branch are merged either way."
 msgstr ""
 
-#: includes/class-admin.php:780
+#: includes/class-admin.php:797
 msgid "This row is no longer in the diff (it may have been merged or changed back)."
 msgstr ""
 
-#: includes/class-admin.php:786
+#: includes/class-admin.php:803
 msgid "This table has no primary key, so its rows are named by a hidden row ID that SQL cannot look up. Only the current values of the conflicting columns are shown."
 msgstr ""
 
-#: includes/class-admin.php:787
-#: includes/class-admin.php:1034
-#: includes/class-client.php:609
+#: includes/class-admin.php:804
+#: includes/class-admin.php:1051
+#: includes/class-client.php:619
 msgid "This table has no primary key, so its rows are named by a hidden row ID that SQL cannot look up. A single row cannot be shown."
 msgstr ""
 
-#: includes/class-admin.php:792
+#: includes/class-admin.php:809
 msgid "This site connects as a branch user, which cannot read the parent. Of the parent, only the current values of the conflicting columns are shown."
 msgstr ""
 
 #. translators: %s: parent
 #. translators: %s: branch
-#: includes/class-admin.php:796
-#: includes/class-admin.php:809
-#: includes/class-admin.php:835
-#: includes/class-admin.php:847
-#: includes/class-admin.php:849
+#: includes/class-admin.php:813
+#: includes/class-admin.php:826
+#: includes/class-admin.php:852
+#: includes/class-admin.php:864
+#: includes/class-admin.php:866
 #, php-format
 msgid "%s now"
 msgstr ""
 
 #. translators: 1: parent, 2: row id such as ID=4
-#: includes/class-admin.php:802
+#: includes/class-admin.php:819
 #, php-format
 msgid "%1$s now (%2$s)"
 msgstr ""
 
 #. translators: 1: parent, 2: time
-#: includes/class-admin.php:806
+#: includes/class-admin.php:823
 #, php-format
 msgid "%1$s at fork (%2$s)"
 msgstr ""
 
-#: includes/class-admin.php:829
+#: includes/class-admin.php:846
 msgid "Conflicting columns"
 msgstr ""
 
-#: includes/class-admin.php:833
+#: includes/class-admin.php:850
 msgid "Parent now"
 msgstr ""
 
-#: includes/class-admin.php:881
+#: includes/class-admin.php:898
 msgid "HeimDB keeps every version of every row for the retention period. See what changed since a point in time, read a row as it was, restore the branch to that point (undoable), or branch off from it."
 msgstr ""
 
-#: includes/class-admin.php:903
+#: includes/class-admin.php:920
 msgid "15 min ago"
 msgstr ""
 
-#: includes/class-admin.php:904
+#: includes/class-admin.php:921
 msgid "1 hour ago"
 msgstr ""
 
-#: includes/class-admin.php:905
+#: includes/class-admin.php:922
 msgid "1 day ago"
 msgstr ""
 
-#: includes/class-admin.php:906
+#: includes/class-admin.php:923
 msgid "7 days ago"
 msgstr ""
 
-#: includes/class-admin.php:913
+#: includes/class-admin.php:930
 msgid "Time"
 msgstr ""
 
-#: includes/class-admin.php:922
+#: includes/class-admin.php:939
 msgid "Tables"
 msgstr ""
 
-#: includes/class-admin.php:923
+#: includes/class-admin.php:940
 msgid "Comma separated. Empty means all."
 msgstr ""
 
-#: includes/class-admin.php:926
+#: includes/class-admin.php:943
 msgid "Show changes since then"
 msgstr ""
 
-#: includes/class-admin.php:927
+#: includes/class-admin.php:944
 msgid "Preview restoring to then"
 msgstr ""
 
 #. translators: 1: branch, 2: time
-#: includes/class-admin.php:936
+#: includes/class-admin.php:953
 #, php-format
 msgid "Changes on %1$s since %2$s"
 msgstr ""
 
-#: includes/class-admin.php:938
+#: includes/class-admin.php:955
 msgid "Nothing changed since then."
 msgstr ""
 
-#: includes/class-admin.php:941
+#: includes/class-admin.php:958
 msgid "Changed at"
 msgstr ""
 
-#: includes/class-admin.php:941
+#: includes/class-admin.php:958
 msgid "Change"
 msgstr ""
 
 #. translators: 1: branch, 2: time
-#: includes/class-admin.php:972
+#: includes/class-admin.php:989
 #, php-format
 msgid "Restoring %1$s to %2$s would…"
 msgstr ""
 
-#: includes/class-admin.php:974
+#: includes/class-admin.php:991
 msgid "Nothing to restore: the branch is already in that state."
 msgstr ""
 
 #. translators: %s: tables
-#: includes/class-admin.php:983
+#: includes/class-admin.php:1000
 #, php-format
 msgid "Some rows also changed in a paired table that would not be restored (see Detail). Restoring only one side leaves, for example, a post with its old title but new custom fields. Restore %s together?"
 msgstr ""
 
-#: includes/class-admin.php:984
+#: includes/class-admin.php:1001
 msgid "Preview restoring them together"
 msgstr ""
 
-#: includes/class-admin.php:988
+#: includes/class-admin.php:1005
 msgid "Comments and users (wp_comments, wp_commentmeta, wp_users, wp_usermeta) are kept as they are now, so comments posted and users added since then are not lost. Choose \"All tables\" to restore them too."
 msgstr ""
 
 #. translators: 1: branch, 2: time
-#: includes/class-admin.php:994
+#: includes/class-admin.php:1011
 #, php-format
 msgid "Restore %1$s to %2$s? You can undo it afterwards."
 msgstr ""
 
-#: includes/class-admin.php:997
+#: includes/class-admin.php:1014
 msgid "Everything except comments and users"
 msgstr ""
 
-#: includes/class-admin.php:998
+#: includes/class-admin.php:1015
 msgid "All tables (including comments and users)"
 msgstr ""
 
-#: includes/class-admin.php:999
+#: includes/class-admin.php:1016
 msgid "Only these tables:"
 msgstr ""
 
-#: includes/class-admin.php:1006
+#: includes/class-admin.php:1023
 msgid "Restore"
 msgstr ""
 
 #. translators: %s: branch
-#: includes/class-admin.php:1029
+#: includes/class-admin.php:1046
 #, php-format
 msgid "Branch %s"
 msgstr ""
 
-#: includes/class-admin.php:1032
+#: includes/class-admin.php:1049
 msgid "Now"
 msgstr ""
 
 #. translators: 1: table, 2: time
-#: includes/class-admin.php:1039
+#: includes/class-admin.php:1056
 #, php-format
 msgid "To put back only this table, preview restoring %1$s to %2$s."
 msgstr ""
 
-#: includes/class-admin.php:1040
+#: includes/class-admin.php:1057
 msgid "Preview"
 msgstr ""
 
-#: includes/class-admin.php:1047
+#: includes/class-admin.php:1064
 msgid "Branch off from this point"
 msgstr ""
 
 #. translators: 1: branch, 2: time
-#: includes/class-admin.php:1049
+#: includes/class-admin.php:1066
 #, php-format
 msgid "Creates a new branch with %1$s as it was at %2$s, without changing %1$s. Useful to look around or to take data back by merging."
 msgstr ""
 
-#: includes/class-admin.php:1060
+#: includes/class-admin.php:1088
 msgid "HeimDB status"
 msgstr ""
 
-#: includes/class-admin.php:1078
-#: includes/class-admin.php:1098
+#: includes/class-admin.php:1106
+#: includes/class-admin.php:1126
 msgid "Tables excluded from merges"
 msgstr ""
 
-#: includes/class-admin.php:1080
+#: includes/class-admin.php:1108
 msgid "None yet."
 msgstr ""
 
-#: includes/class-admin.php:1081
+#: includes/class-admin.php:1109
 msgid "Changed by an administrator from the production site."
 msgstr ""
 
-#: includes/class-admin.php:1087
+#: includes/class-admin.php:1115
 msgid "Server"
 msgstr ""
 
-#: includes/class-admin.php:1099
+#: includes/class-admin.php:1127
 msgid "Rebuildable tables such as search indexes (e.g. wp_yoast_%). Merges leave them as they are on the parent. A pattern can be removed only when there are no branches (HeimDB 0.3.1 and earlier do not refuse it, but a later merge of a remaining branch can write old values over the parent)."
 msgstr ""
 
-#: includes/class-admin.php:1106
+#: includes/class-admin.php:1134
 msgid "Remove"
 msgstr ""
 
-#: includes/class-admin.php:1111
+#: includes/class-admin.php:1139
 msgid "Exclude"
 msgstr ""
 
-#: includes/class-admin.php:1114
+#: includes/class-admin.php:1142
 msgid "Backup"
 msgstr ""
 
-#: includes/class-admin.php:1115
+#: includes/class-admin.php:1143
 msgid "A consistent online backup of all branches, history and users, written under the server's -backup-dir."
 msgstr ""
 
-#: includes/class-admin.php:1117
+#: includes/class-admin.php:1145
 msgid "Back up now"
 msgstr ""
 
-#: includes/class-admin.php:1120
+#: includes/class-admin.php:1148
 msgid "Rebuild old indexes"
 msgstr ""
 
-#: includes/class-admin.php:1121
+#: includes/class-admin.php:1149
 msgid "Indexes on DECIMAL, FLOAT, DOUBLE, ENUM, SET and BIT columns made by older HeimDB versions have no entries and read the whole table each time (e.g. WooCommerce's wc_product_meta_lookup). HeimDB rebuilds main's in the background after it starts; rebuild branches and anything it skipped here. Writes to the branch wait while it runs."
 msgstr ""
 
-#: includes/class-admin.php:1125
+#: includes/class-admin.php:1153
 msgid "Rebuild"
 msgstr ""
 
-#: includes/class-admin.php:1128
+#: includes/class-admin.php:1156
 msgid "Garbage collection"
 msgstr ""
 
-#: includes/class-admin.php:1129
+#: includes/class-admin.php:1157
 msgid "Removes versions older than the retention period now (the server also does this hourly). Points before the boundary can no longer be read, restored or branched from."
 msgstr ""
 
-#: includes/class-admin.php:1130
+#: includes/class-admin.php:1158
 msgid "Remove old versions now?"
 msgstr ""
 
-#: includes/class-admin.php:1131
+#: includes/class-admin.php:1159
 msgid "Run GC"
 msgstr ""
 
 #. translators: 1: user, 2: host, 3: branch, 4: database
-#: includes/class-admin.php:1140
+#: includes/class-admin.php:1168
 #, php-format
 msgid "Procedures run as %1$s@%2$s. This site uses branch %3$s (database %4$s)."
 msgstr ""
 
-#: includes/class-admin.php:1143
+#: includes/class-admin.php:1171
 msgid "The user has access to this branch only, so the merge and branch management are done from the production site."
 msgstr ""
 
-#: includes/class-admin.php:1152
+#: includes/class-admin.php:1180
 msgid "Setup"
 msgstr ""
 
-#: includes/class-admin.php:1154
+#: includes/class-admin.php:1182
 msgid "On a staging site, keep connecting with the user of the branch, and start HeimDB with the flag below. The user needs the EXECUTE privilege on the branch database, which GRANT ALL includes."
 msgstr ""
 
-#: includes/class-admin.php:1155
+#: includes/class-admin.php:1183
 msgid "or the environment variable HEIMDB_BRANCH_PROCEDURES=1"
 msgstr ""
 
-#: includes/class-admin.php:1156
+#: includes/class-admin.php:1184
 msgid "The diff then also shows values changed on the parent (production). Do not use the flag if branches separate different tenants."
 msgstr ""
 
-#: includes/class-admin.php:1159
+#: includes/class-admin.php:1187
 msgid "HeimDB procedures can be called only by an administrator (SUPER). WordPress itself should keep connecting with the site user, so give this plugin the administrator separately in wp-config.php:"
 msgstr ""
 
-#: includes/class-admin.php:1160
+#: includes/class-admin.php:1188
 msgid "defaults to DB_HOST"
 msgstr ""
 
-#: includes/class-admin.php:1161
+#: includes/class-admin.php:1189
 msgid "Anyone who can run PHP on this site can read these credentials. Define them only on the site you manage branches from (usually production), never on a staging site."
 msgstr ""
 
 #. translators: %s: branch
-#: includes/class-admin.php:1182
+#: includes/class-admin.php:1210
 #, php-format
 msgid "This site is running on branch %s, not production."
 msgstr ""
 
-#: includes/class-admin.php:1220
+#: includes/class-admin.php:1248
 msgid "Undo restores the tables to just before the operation. Anything written to those tables after it is lost too. To undo later, restore to that time from Time travel."
 msgstr ""
 
-#: includes/class-admin.php:1277
+#: includes/class-admin.php:1305
 msgid "The row does not exist in any of these versions."
 msgstr ""
 
-#: includes/class-admin.php:1283
+#: includes/class-admin.php:1311
 msgid "Column"
 msgstr ""
 
-#: includes/class-admin.php:1295
+#: includes/class-admin.php:1323
 msgid "(no row)"
 msgstr ""
 
-#: includes/class-admin.php:1328
+#: includes/class-admin.php:1356
 msgid "Keep the branch value"
 msgstr ""
 
-#: includes/class-admin.php:1329
+#: includes/class-admin.php:1357
 msgid "Keep the parent value"
 msgstr ""
 
-#: includes/class-admin.php:1344
+#: includes/class-admin.php:1372
 msgid "Undecide"
 msgstr ""
 
 #. translators: %s: reason from HeimDB
-#: includes/class-admin.php:1348
+#: includes/class-admin.php:1376
 #, php-format
 msgid "Only the parent value can be kept: %s."
 msgstr ""
 
 #. translators: 1: database user, 2: time
-#: includes/class-admin.php:1366
+#: includes/class-admin.php:1394
 #, php-format
 msgid "by %1$s, %2$s"
 msgstr ""
 
-#: includes/class-admin.php:1373
+#: includes/class-admin.php:1401
 msgid "parent"
 msgstr ""
 
 #. translators: 1: branch, 2: time, 3: tables
-#: includes/class-admin.php:1378
+#: includes/class-admin.php:1406
 #, php-format
 msgid "Restore %1$s to %2$s (%3$s)? Anything written to these tables since then is lost."
 msgstr ""
 
 #. translators: 1: branch, 2: time, 3: tables
-#: includes/class-admin.php:1378
+#: includes/class-admin.php:1406
 msgid "all but comments and users"
 msgstr ""
 
-#: includes/class-admin.php:1383
+#: includes/class-admin.php:1411
 msgid "Undo"
 msgstr ""
 
-#: includes/class-admin.php:1516
+#: includes/class-admin.php:1544
 msgid "changed"
 msgstr ""
 
-#: includes/class-admin.php:1517
+#: includes/class-admin.php:1545
 msgid "merged"
 msgstr ""
 
-#: includes/class-admin.php:1518
+#: includes/class-admin.php:1546
 msgid "synced"
 msgstr ""
 
-#: includes/class-admin.php:1519
+#: includes/class-admin.php:1547
 msgid "restore rows"
 msgstr ""
 
-#: includes/class-admin.php:1520
+#: includes/class-admin.php:1548
 msgid "restore definition"
 msgstr ""
 
-#: includes/class-admin.php:1521
+#: includes/class-admin.php:1549
 msgid "new table"
 msgstr ""
 
-#: includes/class-admin.php:1522
+#: includes/class-admin.php:1550
 msgid "schema differs"
 msgstr ""
 
-#: includes/class-admin.php:1523
+#: includes/class-admin.php:1551
 msgid "excluded"
 msgstr ""
 
-#: includes/class-admin.php:1524
+#: includes/class-admin.php:1552
 msgid "not excluded"
 msgstr ""
 
-#: includes/class-admin.php:1525
+#: includes/class-admin.php:1553
 msgid "not synced"
 msgstr ""
 
-#: includes/class-admin.php:1526
+#: includes/class-admin.php:1554
 msgid "unchanged"
 msgstr ""
 
-#: includes/class-admin.php:1527
+#: includes/class-admin.php:1555
 msgid "not restored"
 msgstr ""
 
-#: includes/class-admin.php:1528
+#: includes/class-admin.php:1556
 msgid "drop table"
 msgstr ""
 
-#: includes/class-admin.php:1529
+#: includes/class-admin.php:1557
 msgid "dropped on branch"
 msgstr ""
 
-#: includes/class-admin.php:1530
+#: includes/class-admin.php:1558
 msgid "dropped on parent"
 msgstr ""
 
-#: includes/class-admin.php:1531
+#: includes/class-admin.php:1559
 msgid "dropped on branch (not merged)"
 msgstr ""
 
-#: includes/class-admin.php:1543
+#: includes/class-admin.php:1571
 msgid "Index"
 msgstr ""
 
-#: includes/class-admin.php:1545
+#: includes/class-admin.php:1573
 msgid "Action"
 msgstr ""
 
-#: includes/class-admin.php:1546
+#: includes/class-admin.php:1574
 msgid "Inserts"
 msgstr ""
 
-#: includes/class-admin.php:1547
+#: includes/class-admin.php:1575
 msgid "Updates"
 msgstr ""
 
-#: includes/class-admin.php:1548
+#: includes/class-admin.php:1576
 msgid "Deletes"
 msgstr ""
 
 #. translators: %s: side such as "keep branch"
-#: includes/class-admin.php:1565
+#: includes/class-admin.php:1593
 #, php-format
 msgid "resolved: %s"
 msgstr ""
 
-#: includes/class-admin.php:1576
+#: includes/class-admin.php:1604
 msgid "insert"
 msgstr ""
 
-#: includes/class-admin.php:1577
+#: includes/class-admin.php:1605
 msgid "update"
 msgstr ""
 
-#: includes/class-admin.php:1578
+#: includes/class-admin.php:1606
 msgid "delete"
 msgstr ""
 
-#: includes/class-admin.php:1579
+#: includes/class-admin.php:1607
 msgid "skip"
 msgstr ""
 
-#: includes/class-admin.php:1580
+#: includes/class-admin.php:1608
 msgid "conflict"
 msgstr ""
 
-#: includes/class-admin.php:1581
+#: includes/class-admin.php:1609
 msgid "warning"
 msgstr ""
 
-#: includes/class-admin.php:1582
+#: includes/class-admin.php:1610
 msgid "merge"
 msgstr ""
 
-#: includes/class-admin.php:1583
+#: includes/class-admin.php:1611
 msgid "restore"
 msgstr ""
 
-#: includes/class-admin.php:1584
+#: includes/class-admin.php:1612
 msgid "undo"
 msgstr ""
 
-#: includes/class-admin.php:1586
+#: includes/class-admin.php:1614
 msgid "table created"
 msgstr ""
 
-#: includes/class-admin.php:1587
+#: includes/class-admin.php:1615
 msgid "table dropped"
 msgstr ""
 
-#: includes/class-admin.php:1588
+#: includes/class-admin.php:1616
 msgid "table changed"
 msgstr ""
 
-#: includes/class-admin.php:1589
+#: includes/class-admin.php:1617
 msgid "not shown"
 msgstr ""
 
-#: includes/class-admin.php:1600
+#: includes/class-admin.php:1628
 msgid "keep branch"
 msgstr ""
 
-#: includes/class-admin.php:1601
+#: includes/class-admin.php:1629
 msgid "keep parent"
 msgstr ""
 
-#: includes/class-admin.php:1602
+#: includes/class-admin.php:1630
 msgid "undecided"
 msgstr ""
 
-#: includes/class-admin.php:1603
+#: includes/class-admin.php:1631
 msgid "stale — decide again"
 msgstr ""
 
 #. translators: %s: host name
-#: includes/class-client.php:92
+#: includes/class-client.php:95
 #, php-format
 msgid "Cannot read the HeimDB host \"%s\"."
 msgstr ""
 
 #. translators: 1: database user, 2: error message
-#: includes/class-client.php:127
+#: includes/class-client.php:137
 #, php-format
 msgid "Cannot connect to HeimDB as %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: branch
-#: includes/class-client.php:217
+#: includes/class-client.php:227
 #, php-format
 msgid "This site connects as a branch user, so it can use only its own branch %s."
 msgstr ""
 
 #. translators: %s: branch name
-#: includes/class-client.php:232
+#: includes/class-client.php:242
 #, php-format
 msgid "Branch \"%s\" not found."
 msgstr ""
 
 #. translators: %s: branch
-#: includes/class-client.php:268
+#: includes/class-client.php:278
 #, php-format
 msgid "This site runs on branch %s, so it cannot delete it. Delete it from the production site or with wp-cli there."
 msgstr ""
 
-#: includes/class-client.php:359
+#: includes/class-client.php:369
 msgid "Choose branch or parent for the conflicts."
 msgstr ""
 
-#: includes/class-client.php:396
+#: includes/class-client.php:406
 msgid "Use the site user for main."
 msgstr ""
 
-#: includes/class-client.php:399
+#: includes/class-client.php:409
 msgid "Enter the database user."
 msgstr ""
 
 #. translators: %s: database user
-#: includes/class-client.php:403
+#: includes/class-client.php:413
 #, php-format
 msgid "%s is the user this site or this plugin connects with. Choose another user for the branch site."
 msgstr ""
 
 #. translators: 1: table, 2: database
-#: includes/class-client.php:646
+#: includes/class-client.php:656
 #, php-format
 msgid "Table %1$s not found in %2$s."
 msgstr ""
 
 #. translators: %s: row id such as ID=12
-#: includes/class-client.php:705
+#: includes/class-client.php:715
 #, php-format
 msgid "Cannot read the row id \"%s\"."
 msgstr ""
 
 #. translators: %s: database user
-#: includes/class-client.php:807
+#: includes/class-client.php:817
 #, php-format
 msgid "This site connects to HeimDB as %s, a user of this branch only. To see the diff, resolve conflicts and restore from this site, start HeimDB with -branch-procedures. Merging and managing branches are done from the production site."
 msgstr ""
 
-#: includes/class-time.php:24
+#: includes/class-time.php:27
 msgid "Time is empty."
 msgstr ""
 
 #. translators: %s: the time the user typed
-#: includes/class-time.php:32
+#: includes/class-time.php:35
 #, php-format
 msgid "Cannot read the time \"%s\"."
 msgstr ""

@@ -156,6 +156,8 @@ The dev environment runs HeimDB 0.3.2 by default. For another version, start it 
 
 GitHub Actions (`.github/workflows/ci.yml`) runs these three on push and pull request (unit tests on PHP 8.2, 8.4 and 8.5; E2E on HeimDB 0.3.0, 0.3.1 and 0.3.2).
 
+To release, bump the version in `heimdb.php` (the `Version` header and `HEIMDB_PLUGIN_VERSION`) and `readme.txt` (`Stable tag` and the changelog), then publish a GitHub release with the version as its tag (`0.3.2`). `.github/workflows/deploy.yml` checks that they match and deploys to the WordPress.org plugin directory (the `SVN_USERNAME` secret is the WordPress.org username, and `SVN_PASSWORD` is the SVN password made under Account & Security in the profile, not the login password). The first version is submitted as a ZIP; the workflow is used after it is approved. A version that is already in SVN is not deployed again, so bump the version even for a change to `readme.txt` only. `.distignore` lists the files left out of the plugin directory; icons and banners go in `.wordpress-org/`.
+
 Translations (Japanese) are in `languages/`. `heimdb-ja.po` is the source; `.mo` and `.l10n.php` (WordPress 6.5 and later) are built from it. Words in HeimDB's results (statuses such as `changed` and `restore rows`) are translated on screen, but the `detail` text is shown as HeimDB returns it. After changing strings, rebuild them:
 
 ```sh
@@ -171,4 +173,4 @@ For bug reports and pull requests, see [`CONTRIBUTING.md`](CONTRIBUTING.md). To 
 
 ## License
 
-[Apache License 2.0](LICENSE). Copyright 2026 Tsukinowa Inc.
+[GNU General Public License v2.0 or later](LICENSE). Copyright 2026 Tsukinowa Inc.
