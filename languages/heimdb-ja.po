@@ -1,32 +1,37 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: HeimDB 0.3.2\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/heimdb\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: Japanese\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-18T02:51:45+00:00\n"
-"PO-Revision-Date: 2026-10-18 12:00+0900\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Language: ja\n"
-"X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: heimdb\n"
+"Language-Team: Japanese\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-13T14:14:42+00:00\n"
+"POT-Creation-Date: 2026-10-18T02:51:45+00:00\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"Project-Id-Version: HeimDB 0.3.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/heimdb\n"
+"X-Domain: heimdb\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: heimdb.php
+#: heimdb.php:3
 #: includes/class-admin.php:1439
 msgid "HeimDB"
 msgstr "HeimDB"
 
+#. Plugin URI of the plugin
+#: heimdb.php:4
+msgid "https://github.com/tsukinowasha/heimdb-plugin"
+msgstr "https://github.com/tsukinowasha/heimdb-plugin"
+
 #. Description of the plugin
-#: heimdb.php
+#: heimdb.php:5
 msgid "Branches, diffs, conflict resolution, merges, time travel and restores of HeimDB, from wp-admin and wp-cli."
 msgstr "HeimDB のブランチ、差分、競合の解決、マージ、タイムトラベルと復元を、管理画面と wp-cli から操作します。"
 
 #. Author of the plugin
-#: heimdb.php
+#: heimdb.php:9
 msgid "Tsukinowa Inc."
 msgstr "Tsukinowa Inc."
 
@@ -52,7 +57,7 @@ msgstr "タイムトラベル"
 
 #: includes/class-admin.php:37
 #: includes/class-admin.php:632
-#: includes/class-admin.php:1572
+#: includes/class-admin.php:1576
 msgid "Status"
 msgstr "状態"
 
@@ -70,6 +75,12 @@ msgstr "ブランチの名前に使えるのは、英小文字、数字、「_�
 msgid "Created branch %1$s. Point a WordPress site at the database %2$s to work on it."
 msgstr "ブランチ %1$s を作成しました。WordPress のサイトをデータベース %2$s につなぐと、このブランチで作業できます。"
 
+#. translators: %s: error message
+#: includes/class-admin.php:84
+#, php-format
+msgid "But the limits were not set: %s"
+msgstr "ただし、上限は設定できませんでした: %s"
+
 #. translators: %s: branch
 #: includes/class-admin.php:96
 #, php-format
@@ -81,6 +92,16 @@ msgstr "ブランチ %s を削除しました。"
 #, php-format
 msgid "Updated the limits of %s."
 msgstr "%s の上限を更新しました。"
+
+#: includes/class-admin.php:114
+#, php-format
+msgid "Created the database user %1$s. It can use branch %2$s (and nothing else)."
+msgstr "データベースのユーザー %1$s を作りました。ブランチ %2$s だけを使えます。"
+
+#: includes/class-admin.php:116
+#, php-format
+msgid "The existing database user %1$s can now also use branch %2$s. Its password and max connections were changed only if you entered them."
+msgstr "既にいるデータベースのユーザー %1$s が、ブランチ %2$s も使えるようにしました。パスワードと同時接続の上限は、入力したときだけ変えています。"
 
 #. translators: %s: generated password
 #: includes/class-admin.php:119
@@ -94,6 +115,13 @@ msgstr "パスワード: %s（この 1 回しか表示しません）"
 msgid "Recorded the resolution: %1$s %2$s → %3$s."
 msgstr "解決を記録しました: %1$s %2$s → %3$s"
 
+#. translators: %d: number of conflicts
+#: includes/class-admin.php:133
+#, php-format
+msgid "%d conflict can keep only the parent value and is still unresolved. Resolve it to the parent."
+msgid_plural "%d conflicts can keep only the parent value and are still unresolved. Resolve them to the parent."
+msgstr[0] "親の値しか残せない競合が %d 件、解決されないまま残っています。親の側に解決してください。"
+
 #: includes/class-admin.php:145
 msgid "Dry run: the merge would succeed. Nothing was written."
 msgstr "空打ち: マージは成功します。何も書き込んでいません。"
@@ -104,16 +132,39 @@ msgstr "空打ち: マージは成功します。何も書き込んでいませ�
 msgid "Merged %1$s into %2$s."
 msgstr "%1$s を %2$s にマージしました。"
 
-#. translators: 1: branch, 2: parent branch
 #: includes/class-admin.php:151
 msgid "Nothing to merge."
 msgstr "マージするものはありません。"
+
+#: includes/class-admin.php:165
+msgid "Dry run: the sync would succeed. Nothing was written."
+msgstr "空打ち: 取り込みは成功します。何も書いていません。"
+
+#: includes/class-admin.php:165
+msgid "Dry run: nothing to pull in from the parent."
+msgstr "空打ち: 親から取り込むものはありません。"
+
+#. translators: 1: parent branch, 2: branch
+#: includes/class-admin.php:172
+#, php-format
+msgid "Pulled the changes of %1$s into %2$s."
+msgstr "%1$s の変更を %2$s に取り込みました。"
+
+#: includes/class-admin.php:172
+msgid "Nothing to pull in from the parent."
+msgstr "親から取り込むものはありません。"
 
 #. translators: 1: branch, 2: time
 #: includes/class-admin.php:186
 #, php-format
 msgid "Restored %1$s to %2$s."
 msgstr "%1$s を %2$s の状態に復元しました。"
+
+#. translators: %s: tables
+#: includes/class-admin.php:190
+#, php-format
+msgid "Some rows also changed in a paired table that was not restored (see Detail). To restore them together, restore %s."
+msgstr "組になる表で、戻さなかった方にも変更のある行があります（詳細を参照）。まとめて戻すなら、%s を戻してください。"
 
 #: includes/class-admin.php:203
 msgid "That operation cannot be undone from here."
@@ -149,6 +200,17 @@ msgstr "%1$s にバックアップしました（%2$s）。"
 msgid "GC done. Data before %1$s can no longer be read; removed %2$s versions."
 msgstr "GC が終わりました。%1$s より前のデータは読めなくなりました（%2$s バージョンを削除）。"
 
+#: includes/class-admin.php:246
+#, php-format
+msgid "Rebuilt %1$s index on %2$s."
+msgid_plural "Rebuilt %1$s indexes on %2$s."
+msgstr[0] "%2$s のインデックスを %1$s 個作り直しました。"
+
+#: includes/class-admin.php:248
+#, php-format
+msgid "%s has no indexes to rebuild."
+msgstr "%s には作り直すインデックスがありません。"
+
 #: includes/class-admin.php:298
 msgid "Choose the tables to restore."
 msgstr "復元する表を選んでください。"
@@ -180,6 +242,38 @@ msgstr "この HeimDB は読み取り専用のレプリカです。本番のサ�
 #: includes/class-admin.php:316
 msgid "WordPress core tables cannot be excluded from merges."
 msgstr "WordPress 本体の表は、マージから外せません。"
+
+#: includes/class-admin.php:317
+msgid "Merge or give up the branches and delete them, remove the pattern, then create the branches again."
+msgstr "ブランチをマージするか、あきらめて消し、パターンを消してから、ブランチを作り直してください。"
+
+#: includes/class-admin.php:326
+msgid "Both sides changed the same rows. Choose which side the conflicts keep and pull in again, or make those rows on the branch equal to the parent."
+msgstr "両側で同じ行を変えています。競合した列でどちらを採るかを選んで取り込み直すか、ブランチのその行を親と同じ値に直してください。"
+
+#: includes/class-admin.php:327
+msgid "Run the WordPress database upgrade on both sides before pulling in."
+msgstr "取り込む前に、両側で WordPress のデータベースの更新を済ませてください。"
+
+#: includes/class-admin.php:328
+msgid "A table definition differs between the branch and the parent. Run the same plugin update (or ALTER TABLE) on the branch first."
+msgstr "ブランチと親で定義の違う表があります。先にブランチでも同じプラグインの更新（か ALTER TABLE）をしてください。"
+
+#: includes/class-admin.php:333
+msgid "From a branch site, you can go back only to when the branch was created."
+msgstr "ブランチのサイトからは、ブランチを作った時刻までしか戻れません。"
+
+#: includes/class-admin.php:335
+msgid "From a branch site, resolve the conflicts one row at a time."
+msgstr "ブランチのサイトからは、競合を 1 行ずつ解決してください。"
+
+#: includes/class-admin.php:337
+msgid "Rows added on both sides with the same ID can only take the parent. Pull in with the parent kept for conflicts."
+msgstr "両側で同じ ID で足された行は、親の側しか採れません。競合した列は親の値を採るにして取り込んでください。"
+
+#: includes/class-admin.php:339
+msgid "Some conflicts can keep only the parent value. Resolve them to the parent."
+msgstr "親の値しか残せない競合があります。親の側に解決してください。"
 
 #: includes/class-admin.php:343
 msgid "HeimDB procedures need an administrator. Set HEIMDB_ADMIN_USER and HEIMDB_ADMIN_PASSWORD in wp-config.php."
@@ -282,6 +376,12 @@ msgstr "%s にはマージ先の親がありません。"
 msgid "%1$s → %2$s"
 msgstr "%1$s → %2$s"
 
+#. translators: 1: database, 2: database user
+#: includes/class-admin.php:501
+#, php-format
+msgid "Database %1$s · connected as the branch user %2$s"
+msgstr "データベース %1$s · ブランチのユーザー %2$s でつないでいます"
+
 #. translators: 1: time, 2: database, 3: size
 #: includes/class-admin.php:504
 #, php-format
@@ -300,7 +400,6 @@ msgstr "マージするものはありません。このブランチには、親
 msgid "Hide unchanged tables"
 msgstr "変更のない表を隠す"
 
-#. translators: %d: number of tables
 #: includes/class-admin.php:524
 #, php-format
 msgid "Show %d unchanged tables"
@@ -340,6 +439,10 @@ msgid "%d conflict resolved."
 msgid_plural "%d conflicts resolved."
 msgstr[0] "%d 件の競合を解決済みです。"
 
+#: includes/class-admin.php:550
+msgid "An administrator merges from the production site. The resolutions recorded here are used by that merge, with who recorded them and when. If a value changes after you record a resolution, decide again."
+msgstr "マージは、管理者が本番のサイトから行います。ここで記録した解決は、記録した人と時刻とともに、そのマージで使われます。記録した後に値が変わったら、決め直してください。"
+
 #: includes/class-admin.php:555
 msgid "The merge is a single commit; on failure nothing is written. Writes to the parent wait while it runs. Comments and users stay as they are on the parent."
 msgstr "マージは 1 つのコミットで、失敗すれば何も書き込みません。マージの間、親への書き込みは待たされます。コメントとユーザーは親のまま残ります。"
@@ -360,6 +463,48 @@ msgstr "%1$s を %2$s にマージしますか？"
 #, php-format
 msgid "Merge into %s"
 msgstr "%s にマージ"
+
+#. translators: %s: parent
+#: includes/class-admin.php:571
+#, php-format
+msgid "Pull in changes from %s"
+msgstr "%s の変更を取り込む"
+
+#. translators: %s: parent
+#: includes/class-admin.php:573
+#, php-format
+msgid "Brings the latest of %s into this branch in one commit, such as other branches merged while this one was in review. Changes on this branch that were not merged are kept. Comments, users, environment options (siteurl, home, ...), tables excluded from merges and files are not copied; to get the comments and users, recreate the branch (HeimDB 0.3.1 and earlier copy comments and users)."
+msgstr "%s の最新（このブランチの検証中にマージされたほかのブランチなど）を、1 回のコミットでこのブランチに取り込みます。このブランチのまだマージしていない変更は残ります。コメント、ユーザー、環境ごとのオプション（siteurl、home など）、マージから外した表、ファイルは写しません。コメントとユーザーが要るなら、ブランチを作り直してください（HeimDB 0.3.1 以前は、コメントとユーザーを写します）。"
+
+#: includes/class-admin.php:575
+msgid "Pulling in clears the resolutions recorded on this branch. Decide the conflicts again before merging."
+msgstr "取り込むと、このブランチで記録した解決は消えます。マージの前に、競合をもう一度決めてください。"
+
+#. translators: 1: parent, 2: branch
+#: includes/class-admin.php:578
+#, php-format
+msgid "Pull in the changes of %1$s into %2$s?"
+msgstr "%1$s の変更を %2$s に取り込みますか？"
+
+#: includes/class-admin.php:580
+msgid "When both sides changed the same column"
+msgstr "両側で同じ列を変えていたら"
+
+#: includes/class-admin.php:581
+msgid "refuse (write nothing)"
+msgstr "拒否する（何も書かない）"
+
+#: includes/class-admin.php:582
+msgid "keep the branch"
+msgstr "ブランチの値を残す"
+
+#: includes/class-admin.php:583
+msgid "take the parent"
+msgstr "親の値を採る"
+
+#: includes/class-admin.php:587
+msgid "Pull in"
+msgstr "取り込む"
 
 #: includes/class-admin.php:596
 msgid "Empty means no limit."
@@ -395,6 +540,10 @@ msgstr "自動で生成"
 msgid "Max connections"
 msgstr "同時接続数の上限"
 
+#: includes/class-admin.php:608
+msgid "Empty: 20 for a new user; an existing user keeps its password and max connections."
+msgstr "空なら、新しいユーザーは 20、既にいるユーザーはパスワードと同時接続の上限を変えません。"
+
 #: includes/class-admin.php:609
 msgid "Grant"
 msgstr "権限を与える"
@@ -402,6 +551,10 @@ msgstr "権限を与える"
 #: includes/class-admin.php:614
 msgid "Delete"
 msgstr "削除"
+
+#: includes/class-admin.php:616
+msgid "This site runs on this branch, so it cannot be deleted from here. Delete it from the production site or with wp-cli there."
+msgstr "このサイトはこのブランチで動いているので、ここからは消せません。本番のサイトか、そこの wp-cli から消してください。"
 
 #. translators: %s: branch
 #: includes/class-admin.php:619
@@ -416,8 +569,8 @@ msgstr "このブランチを削除"
 #: includes/class-admin.php:631
 #: includes/class-admin.php:709
 #: includes/class-admin.php:958
-#: includes/class-admin.php:1569
-#: includes/class-admin.php:1570
+#: includes/class-admin.php:1573
+#: includes/class-admin.php:1574
 msgid "Table"
 msgstr "表"
 
@@ -434,33 +587,32 @@ msgid "Rows the merge deletes from the parent"
 msgstr "マージで親から削除する行"
 
 #: includes/class-admin.php:636
-#: includes/class-admin.php:1577
+#: includes/class-admin.php:1581
 msgid "Skipped"
 msgstr "対象外"
 
 #: includes/class-admin.php:637
-#: includes/class-admin.php:1578
+#: includes/class-admin.php:1582
 msgid "Conflicts"
 msgstr "競合"
 
 #: includes/class-admin.php:638
-#: includes/class-admin.php:1579
+#: includes/class-admin.php:1583
 msgid "Resolved"
 msgstr "解決済み"
 
 #: includes/class-admin.php:639
-#: includes/class-admin.php:1580
+#: includes/class-admin.php:1584
 msgid "Warnings"
 msgstr "警告"
 
 #: includes/class-admin.php:640
 #: includes/class-admin.php:715
 #: includes/class-admin.php:958
-#: includes/class-admin.php:1581
+#: includes/class-admin.php:1585
 msgid "Detail"
 msgstr "詳細"
 
-#. translators: 1: table, 2: branch, 3: parent
 #: includes/class-admin.php:679
 #: includes/class-admin.php:681
 msgid "All tables"
@@ -510,6 +662,12 @@ msgstr "列"
 msgid "Resolution"
 msgstr "解決"
 
+#. translators: %s: time from HeimDB
+#: includes/class-admin.php:764
+#, php-format
+msgid "Cannot read the fork time \"%s\"."
+msgstr "分岐の時刻「%s」が読めません。"
+
 #: includes/class-admin.php:784
 msgid "Merge does:"
 msgstr "マージでの扱い:"
@@ -526,11 +684,19 @@ msgstr "ここで決めるのは、競合した列だけです。ブランチだ
 msgid "This row is no longer in the diff (it may have been merged or changed back)."
 msgstr "この行は、もう差分にありません（マージされたか、元に戻された可能性があります）。"
 
-#. translators: 1: parent, 2: time
-#: includes/class-admin.php:823
-#, php-format
-msgid "%1$s at fork (%2$s)"
-msgstr "分岐の時点の %1$s（%2$s）"
+#: includes/class-admin.php:803
+msgid "This table has no primary key, so its rows are named by a hidden row ID that SQL cannot look up. Only the current values of the conflicting columns are shown."
+msgstr "この表には主キーがないので、行は SQL で引けない見えない行 ID で呼ばれます。競合した列の今の値だけを出します。"
+
+#: includes/class-admin.php:804
+#: includes/class-admin.php:1051
+#: includes/class-client.php:619
+msgid "This table has no primary key, so its rows are named by a hidden row ID that SQL cannot look up. A single row cannot be shown."
+msgstr "この表には主キーがないので、行は SQL で引けない見えない行 ID で呼ばれます。1 行を出すことはできません。"
+
+#: includes/class-admin.php:809
+msgid "This site connects as a branch user, which cannot read the parent. Of the parent, only the current values of the conflicting columns are shown."
+msgstr "このサイトはブランチのユーザーでつないでいて、親を読めません。親については、競合した列の今の値だけを出しています。"
 
 #. translators: %s: parent
 #. translators: %s: branch
@@ -542,6 +708,26 @@ msgstr "分岐の時点の %1$s（%2$s）"
 #, php-format
 msgid "%s now"
 msgstr "今の %s"
+
+#. translators: 1: parent, 2: row id such as ID=4
+#: includes/class-admin.php:819
+#, php-format
+msgid "%1$s now (%2$s)"
+msgstr "今の %1$s（%2$s）"
+
+#. translators: 1: parent, 2: time
+#: includes/class-admin.php:823
+#, php-format
+msgid "%1$s at fork (%2$s)"
+msgstr "分岐の時点の %1$s（%2$s）"
+
+#: includes/class-admin.php:846
+msgid "Conflicting columns"
+msgstr "競合した列"
+
+#: includes/class-admin.php:850
+msgid "Parent now"
+msgstr "今の親"
 
 #: includes/class-admin.php:898
 msgid "HeimDB keeps every version of every row for the retention period. See what changed since a point in time, read a row as it was, restore the branch to that point (undoable), or branch off from it."
@@ -611,6 +797,16 @@ msgstr "%1$s を %2$s に復元すると…"
 msgid "Nothing to restore: the branch is already in that state."
 msgstr "復元するものはありません。ブランチはすでにその状態です。"
 
+#. translators: %s: tables
+#: includes/class-admin.php:1000
+#, php-format
+msgid "Some rows also changed in a paired table that would not be restored (see Detail). Restoring only one side leaves, for example, a post with its old title but new custom fields. Restore %s together?"
+msgstr "組になる表で、戻さない方にも変更のある行があります（詳細を参照）。片方だけを戻すと、例えば記事のタイトルは昔に戻り、カスタムフィールドは今のまま残ります。%s をまとめて戻しますか？"
+
+#: includes/class-admin.php:1001
+msgid "Preview restoring them together"
+msgstr "まとめて戻す下見"
+
 #: includes/class-admin.php:1005
 msgid "Comments and users (wp_comments, wp_commentmeta, wp_users, wp_usermeta) are kept as they are now, so comments posted and users added since then are not lost. Choose \"All tables\" to restore them too."
 msgstr "コメントとユーザー（wp_comments、wp_commentmeta、wp_users、wp_usermeta）は今のまま残すので、その後に付いたコメントや追加したユーザーは失われません。これらも戻すなら「すべての表」を選んでください。"
@@ -671,18 +867,26 @@ msgstr "%2$s の時点の %1$s から新しいブランチを作ります。%1$s
 msgid "HeimDB status"
 msgstr "HeimDB の状態"
 
+#: includes/class-admin.php:1106
+#: includes/class-admin.php:1126
+msgid "Tables excluded from merges"
+msgstr "マージから外す表"
+
 #: includes/class-admin.php:1108
 msgid "None yet."
 msgstr "まだありません。"
+
+#: includes/class-admin.php:1109
+msgid "Changed by an administrator from the production site."
+msgstr "変えるのは、管理者が本番のサイトから行います。"
 
 #: includes/class-admin.php:1115
 msgid "Server"
 msgstr "サーバ"
 
-#: includes/class-admin.php:1106
-#: includes/class-admin.php:1126
-msgid "Tables excluded from merges"
-msgstr "マージから外す表"
+#: includes/class-admin.php:1127
+msgid "Rebuildable tables such as search indexes (e.g. wp_yoast_%). Merges leave them as they are on the parent. A pattern can be removed only when there are no branches (HeimDB 0.3.1 and earlier do not refuse it, but a later merge of a remaining branch can write old values over the parent)."
+msgstr "検索の索引など、作り直せる表（例: wp_yoast_%）。マージでは親の表をそのまま残します。パターンは、ブランチがないときだけ消せます（HeimDB 0.3.1 以前は拒否しませんが、残っているブランチを後でマージすると、親を古い値で上書きすることがあります）。"
 
 #: includes/class-admin.php:1134
 msgid "Remove"
@@ -703,6 +907,18 @@ msgstr "すべてのブランチ、履歴、ユーザーの整合したバック
 #: includes/class-admin.php:1145
 msgid "Back up now"
 msgstr "今すぐバックアップ"
+
+#: includes/class-admin.php:1148
+msgid "Rebuild old indexes"
+msgstr "古いインデックスの作り直し"
+
+#: includes/class-admin.php:1149
+msgid "Indexes on DECIMAL, FLOAT, DOUBLE, ENUM, SET and BIT columns made by older HeimDB versions have no entries and read the whole table each time (e.g. WooCommerce's wc_product_meta_lookup). HeimDB rebuilds main's in the background after it starts; rebuild branches and anything it skipped here. Writes to the branch wait while it runs."
+msgstr "古い HeimDB で作った、DECIMAL、FLOAT、DOUBLE、ENUM、SET、BIT の列のインデックスは、エントリを持たず、引くたびに表の全件を読みます（WooCommerce の wc_product_meta_lookup など）。main のものは HeimDB が起動の後に裏で作り直します。ブランチと、裏の処理が飛ばしたものは、ここで作り直します。作り直す間、そのブランチへの書き込みは待たされます。"
+
+#: includes/class-admin.php:1153
+msgid "Rebuild"
+msgstr "作り直す"
 
 #: includes/class-admin.php:1156
 msgid "Garbage collection"
@@ -726,9 +942,25 @@ msgstr "GC を実行"
 msgid "Procedures run as %1$s@%2$s. This site uses branch %3$s (database %4$s)."
 msgstr "手続きは %1$s@%2$s で呼びます。このサイトはブランチ %3$s（データベース %4$s）を使っています。"
 
+#: includes/class-admin.php:1171
+msgid "The user has access to this branch only, so the merge and branch management are done from the production site."
+msgstr "このユーザーはこのブランチだけを使えるので、マージとブランチの管理は本番のサイトから行います。"
+
 #: includes/class-admin.php:1180
 msgid "Setup"
 msgstr "設定"
+
+#: includes/class-admin.php:1182
+msgid "On a staging site, keep connecting with the user of the branch, and start HeimDB with the flag below. The user needs the EXECUTE privilege on the branch database, which GRANT ALL includes."
+msgstr "ステージングのサイトは、ブランチのユーザーでつないだまま、HeimDB を次のフラグで起動してください。ユーザーには、ブランチのデータベースの EXECUTE 権限が要ります（GRANT ALL に含まれます）。"
+
+#: includes/class-admin.php:1183
+msgid "or the environment variable HEIMDB_BRANCH_PROCEDURES=1"
+msgstr "または環境変数 HEIMDB_BRANCH_PROCEDURES=1"
+
+#: includes/class-admin.php:1184
+msgid "The diff then also shows values changed on the parent (production). Do not use the flag if branches separate different tenants."
+msgstr "このとき差分には、親（本番）で変わった値も出ます。ブランチで別々のテナントを分けているなら、このフラグは使わないでください。"
 
 #: includes/class-admin.php:1187
 msgid "HeimDB procedures can be called only by an administrator (SUPER). WordPress itself should keep connecting with the site user, so give this plugin the administrator separately in wp-config.php:"
@@ -747,6 +979,10 @@ msgstr "この情報は、このサイトで PHP を動かせる人なら誰で�
 #, php-format
 msgid "This site is running on branch %s, not production."
 msgstr "このサイトは本番ではなく、ブランチ %s で動いています。"
+
+#: includes/class-admin.php:1248
+msgid "Undo restores the tables to just before the operation. Anything written to those tables after it is lost too. To undo later, restore to that time from Time travel."
+msgstr "取り消すと、その表を操作の直前の状態に戻します。操作の後にその表に書き込んだものも失われます。後から取り消すときは、タイムトラベルの画面で、操作の前の時刻に復元します。"
 
 #: includes/class-admin.php:1305
 msgid "The row does not exist in any of these versions."
@@ -772,13 +1008,28 @@ msgstr "親の値を採る"
 msgid "Undecide"
 msgstr "決定を取り消す"
 
+#. translators: %s: reason from HeimDB
+#: includes/class-admin.php:1376
+#, php-format
+msgid "Only the parent value can be kept: %s."
+msgstr "親の値しか残せません: %s。"
+
+#. translators: 1: database user, 2: time
+#: includes/class-admin.php:1394
+#, php-format
+msgid "by %1$s, %2$s"
+msgstr "%1$s、%2$s"
+
+#: includes/class-admin.php:1401
+msgid "parent"
+msgstr "親"
+
 #. translators: 1: branch, 2: time, 3: tables
 #: includes/class-admin.php:1406
 #, php-format
 msgid "Restore %1$s to %2$s (%3$s)? Anything written to these tables since then is lost."
 msgstr "%1$s を %2$s の状態に復元しますか（%3$s）？その後にこれらの表に書き込んだものは失われます。"
 
-#. translators: 1: branch, 2: time, 3: tables
 #: includes/class-admin.php:1406
 msgid "all but comments and users"
 msgstr "コメントとユーザー以外"
@@ -787,149 +1038,169 @@ msgstr "コメントとユーザー以外"
 msgid "Undo"
 msgstr "取り消す"
 
-#: includes/class-admin.php:1544
+#: includes/class-admin.php:1546
 msgid "changed"
 msgstr "変更あり"
 
-#: includes/class-admin.php:1545
+#: includes/class-admin.php:1547
 msgid "merged"
 msgstr "マージ済み"
 
-#: includes/class-admin.php:1547
+#: includes/class-admin.php:1548
+msgid "synced"
+msgstr "取り込んだ"
+
+#: includes/class-admin.php:1549
 msgid "restore rows"
 msgstr "行を戻す"
 
-#: includes/class-admin.php:1548
+#: includes/class-admin.php:1550
 msgid "restore definition"
 msgstr "定義ごと戻す"
 
-#: includes/class-admin.php:1549
+#: includes/class-admin.php:1551
 msgid "new table"
 msgstr "新しい表"
 
-#: includes/class-admin.php:1550
+#: includes/class-admin.php:1552
 msgid "schema differs"
 msgstr "定義の食い違い"
 
-#: includes/class-admin.php:1551
+#: includes/class-admin.php:1553
 msgid "excluded"
 msgstr "マージから外した表"
 
-#: includes/class-admin.php:1552
+#: includes/class-admin.php:1554
 msgid "not excluded"
 msgstr "外せない表"
 
-#: includes/class-admin.php:1554
+#: includes/class-admin.php:1555
+msgid "not synced"
+msgstr "取り込まない"
+
+#: includes/class-admin.php:1556
+msgid "subsite not merged"
+msgstr "サブサイトはマージしない"
+
+#: includes/class-admin.php:1557
+msgid "subsite not synced"
+msgstr "サブサイトは取り込まない"
+
+#: includes/class-admin.php:1558
 msgid "unchanged"
 msgstr "変更なし"
 
-#: includes/class-admin.php:1555
+#: includes/class-admin.php:1559
 msgid "not restored"
 msgstr "戻さない"
 
-#: includes/class-admin.php:1556
+#: includes/class-admin.php:1560
 msgid "drop table"
 msgstr "表を削除"
 
-#: includes/class-admin.php:1557
+#: includes/class-admin.php:1561
 msgid "dropped on branch"
 msgstr "ブランチで削除"
 
-#: includes/class-admin.php:1558
+#: includes/class-admin.php:1562
 msgid "dropped on parent"
 msgstr "親で削除"
 
-#: includes/class-admin.php:1559
+#: includes/class-admin.php:1563
 msgid "dropped on branch (not merged)"
 msgstr "ブランチで削除（マージしない）"
 
-#: includes/class-admin.php:1573
+#: includes/class-admin.php:1575
+msgid "Index"
+msgstr "インデックス"
+
+#: includes/class-admin.php:1577
 msgid "Action"
 msgstr "処理"
 
-#: includes/class-admin.php:1574
+#: includes/class-admin.php:1578
 msgid "Inserts"
 msgstr "追加"
 
-#: includes/class-admin.php:1575
+#: includes/class-admin.php:1579
 msgid "Updates"
 msgstr "更新"
 
-#: includes/class-admin.php:1576
+#: includes/class-admin.php:1580
 msgid "Deletes"
 msgstr "削除"
 
 #. translators: %s: side such as "keep branch"
-#: includes/class-admin.php:1593
+#: includes/class-admin.php:1597
 #, php-format
 msgid "resolved: %s"
 msgstr "解決済み: %s"
 
-#: includes/class-admin.php:1604
+#: includes/class-admin.php:1608
 msgid "insert"
 msgstr "追加"
 
-#: includes/class-admin.php:1605
+#: includes/class-admin.php:1609
 msgid "update"
 msgstr "更新"
 
-#: includes/class-admin.php:1606
+#: includes/class-admin.php:1610
 msgid "delete"
 msgstr "削除"
 
-#: includes/class-admin.php:1607
+#: includes/class-admin.php:1611
 msgid "skip"
 msgstr "対象外"
 
-#: includes/class-admin.php:1608
+#: includes/class-admin.php:1612
 msgid "conflict"
 msgstr "競合"
 
-#: includes/class-admin.php:1609
+#: includes/class-admin.php:1613
 msgid "warning"
 msgstr "警告"
 
-#: includes/class-admin.php:1610
+#: includes/class-admin.php:1614
 msgid "merge"
 msgstr "マージ"
 
-#: includes/class-admin.php:1611
+#: includes/class-admin.php:1615
 msgid "restore"
 msgstr "復元"
 
-#: includes/class-admin.php:1612
+#: includes/class-admin.php:1616
 msgid "undo"
 msgstr "取り消し"
 
-#: includes/class-admin.php:1614
+#: includes/class-admin.php:1618
 msgid "table created"
 msgstr "表の作成"
 
-#: includes/class-admin.php:1615
+#: includes/class-admin.php:1619
 msgid "table dropped"
 msgstr "表の削除"
 
-#: includes/class-admin.php:1616
+#: includes/class-admin.php:1620
 msgid "table changed"
 msgstr "表の変更"
 
-#: includes/class-admin.php:1617
+#: includes/class-admin.php:1621
 msgid "not shown"
 msgstr "表示しない"
 
-#: includes/class-admin.php:1628
+#: includes/class-admin.php:1632
 msgid "keep branch"
 msgstr "ブランチを採る"
 
-#: includes/class-admin.php:1629
+#: includes/class-admin.php:1633
 msgid "keep parent"
 msgstr "親を採る"
 
-#: includes/class-admin.php:1630
+#: includes/class-admin.php:1634
 msgid "undecided"
 msgstr "未決定"
 
-#: includes/class-admin.php:1631
+#: includes/class-admin.php:1635
 msgid "stale — decide again"
 msgstr "古い記録 — 決め直してください"
 
@@ -945,102 +1216,31 @@ msgstr "HeimDB のホスト「%s」を読めません。"
 msgid "Cannot connect to HeimDB as %1$s: %2$s"
 msgstr "%1$s で HeimDB につなげません: %2$s"
 
+#. translators: %s: branch
+#: includes/class-client.php:227
+#, php-format
+msgid "This site connects as a branch user, so it can use only its own branch %s."
+msgstr "このサイトはブランチのユーザーでつないでいるので、自分のブランチ %s だけを使えます。"
+
 #. translators: %s: branch name
 #: includes/class-client.php:242
 #, php-format
 msgid "Branch \"%s\" not found."
 msgstr "ブランチ「%s」がありません。"
 
-#: includes/class-client.php:406
-msgid "Use the site user for main."
-msgstr "main には、サイトのユーザーを使ってください。"
-
-#. translators: 1: table, 2: database
-#: includes/class-client.php:656
-#, php-format
-msgid "Table %1$s not found in %2$s."
-msgstr "%2$s に表 %1$s がありません。"
-
-#. translators: %s: row id such as ID=12
-#: includes/class-client.php:715
-#, php-format
-msgid "Cannot read the row id \"%s\"."
-msgstr "行の名前「%s」を読めません。"
-
-#: includes/class-time.php:27
-msgid "Time is empty."
-msgstr "時刻が空です。"
-
-#. translators: %s: the time the user typed
-#: includes/class-time.php:35
-#, php-format
-msgid "Cannot read the time \"%s\"."
-msgstr "時刻「%s」を読めません。"
-
-#. translators: %s: tables
-#: includes/class-admin.php:190
-#, php-format
-msgid "Some rows also changed in a paired table that was not restored (see Detail). To restore them together, restore %s."
-msgstr "組になる表で、戻さなかった方にも変更のある行があります（詳細を参照）。まとめて戻すなら、%s を戻してください。"
-
-#. translators: %s: tables
-#: includes/class-admin.php:1000
-#, php-format
-msgid "Some rows also changed in a paired table that would not be restored (see Detail). Restoring only one side leaves, for example, a post with its old title but new custom fields. Restore %s together?"
-msgstr "組になる表で、戻さない方にも変更のある行があります（詳細を参照）。片方だけを戻すと、例えば記事のタイトルは昔に戻り、カスタムフィールドは今のまま残ります。%s をまとめて戻しますか？"
-
-#: includes/class-admin.php:1001
-msgid "Preview restoring them together"
-msgstr "まとめて戻す下見"
-
-#. translators: %s: reason from HeimDB
-#: includes/class-admin.php:1376
-#, php-format
-msgid "Only the parent value can be kept: %s."
-msgstr "親の値しか残せません: %s。"
-
-#. translators: %s: error message
-#: includes/class-admin.php:84
-#, php-format
-msgid "But the limits were not set: %s"
-msgstr "ただし、上限は設定できませんでした: %s"
-
-#. translators: 1: database user, 2: branch
-#: includes/class-admin.php:114
-#, php-format
-msgid "Created the database user %1$s. It can use branch %2$s (and nothing else)."
-msgstr "データベースのユーザー %1$s を作りました。ブランチ %2$s だけを使えます。"
-
-#. translators: 1: database user, 2: branch
-#: includes/class-admin.php:116
-#, php-format
-msgid "The existing database user %1$s can now also use branch %2$s. Its password and max connections were changed only if you entered them."
-msgstr "既にいるデータベースのユーザー %1$s が、ブランチ %2$s も使えるようにしました。パスワードと同時接続の上限は、入力したときだけ変えています。"
-
-#. translators: %d: number of conflicts
-#: includes/class-admin.php:133
-#, php-format
-msgid "%d conflict can keep only the parent value and is still unresolved. Resolve it to the parent."
-msgid_plural "%d conflicts can keep only the parent value and are still unresolved. Resolve them to the parent."
-msgstr[0] "親の値しか残せない競合が %d 件、解決されないまま残っています。親の側に解決してください。"
-
-#: includes/class-admin.php:339
-msgid "Some conflicts can keep only the parent value. Resolve them to the parent."
-msgstr "親の値しか残せない競合があります。親の側に解決してください。"
-
-#: includes/class-admin.php:608
-msgid "Empty: 20 for a new user; an existing user keeps its password and max connections."
-msgstr "空なら、新しいユーザーは 20、既にいるユーザーはパスワードと同時接続の上限を変えません。"
-
-#: includes/class-admin.php:616
-msgid "This site runs on this branch, so it cannot be deleted from here. Delete it from the production site or with wp-cli there."
-msgstr "このサイトはこのブランチで動いているので、ここからは消せません。本番のサイトか、そこの wp-cli から消してください。"
-
 #. translators: %s: branch
 #: includes/class-client.php:278
 #, php-format
 msgid "This site runs on branch %s, so it cannot delete it. Delete it from the production site or with wp-cli there."
 msgstr "このサイトはブランチ %s で動いているので、消せません。本番のサイトか、そこの wp-cli から消してください。"
+
+#: includes/class-client.php:369
+msgid "Choose branch or parent for the conflicts."
+msgstr "競合には branch か parent を選んでください。"
+
+#: includes/class-client.php:406
+msgid "Use the site user for main."
+msgstr "main には、サイトのユーザーを使ってください。"
 
 #: includes/class-client.php:409
 msgid "Enter the database user."
@@ -1052,231 +1252,30 @@ msgstr "データベースのユーザーを入力してください。"
 msgid "%s is the user this site or this plugin connects with. Choose another user for the branch site."
 msgstr "%s は、このサイトかこのプラグインがつなぐユーザーです。ブランチのサイトには別のユーザーを選んでください。"
 
-#. translators: %s: time from HeimDB
-#: includes/class-admin.php:764
+#. translators: 1: table, 2: database
+#: includes/class-client.php:656
 #, php-format
-msgid "Cannot read the fork time \"%s\"."
-msgstr "分岐の時刻「%s」が読めません。"
+msgid "Table %1$s not found in %2$s."
+msgstr "%2$s に表 %1$s がありません。"
 
-#: includes/class-admin.php:333
-msgid "From a branch site, you can go back only to when the branch was created."
-msgstr "ブランチのサイトからは、ブランチを作った時刻までしか戻れません。"
-
-#: includes/class-admin.php:335
-msgid "From a branch site, resolve the conflicts one row at a time."
-msgstr "ブランチのサイトからは、競合を 1 行ずつ解決してください。"
-
-#. translators: 1: database, 2: database user
-#: includes/class-admin.php:501
+#. translators: %s: row id such as ID=12
+#: includes/class-client.php:733
 #, php-format
-msgid "Database %1$s · connected as the branch user %2$s"
-msgstr "データベース %1$s · ブランチのユーザー %2$s でつないでいます"
-
-#: includes/class-admin.php:550
-msgid "An administrator merges from the production site. The resolutions recorded here are used by that merge, with who recorded them and when. If a value changes after you record a resolution, decide again."
-msgstr "マージは、管理者が本番のサイトから行います。ここで記録した解決は、記録した人と時刻とともに、そのマージで使われます。記録した後に値が変わったら、決め直してください。"
-
-#: includes/class-admin.php:846
-msgid "Conflicting columns"
-msgstr "競合した列"
-
-#: includes/class-admin.php:850
-msgid "Parent now"
-msgstr "今の親"
-
-#: includes/class-admin.php:809
-msgid "This site connects as a branch user, which cannot read the parent. Of the parent, only the current values of the conflicting columns are shown."
-msgstr "このサイトはブランチのユーザーでつないでいて、親を読めません。親については、競合した列の今の値だけを出しています。"
-
-#: includes/class-admin.php:1109
-msgid "Changed by an administrator from the production site."
-msgstr "変えるのは、管理者が本番のサイトから行います。"
-
-#: includes/class-admin.php:1171
-msgid "The user has access to this branch only, so the merge and branch management are done from the production site."
-msgstr "このユーザーはこのブランチだけを使えるので、マージとブランチの管理は本番のサイトから行います。"
-
-#: includes/class-admin.php:1183
-msgid "or the environment variable HEIMDB_BRANCH_PROCEDURES=1"
-msgstr "または環境変数 HEIMDB_BRANCH_PROCEDURES=1"
-
-#: includes/class-admin.php:1184
-msgid "The diff then also shows values changed on the parent (production). Do not use the flag if branches separate different tenants."
-msgstr "このとき差分には、親（本番）で変わった値も出ます。ブランチで別々のテナントを分けているなら、このフラグは使わないでください。"
-
-#. translators: 1: database user, 2: time
-#: includes/class-admin.php:1394
-#, php-format
-msgid "by %1$s, %2$s"
-msgstr "%1$s、%2$s"
-
-#: includes/class-admin.php:1401
-msgid "parent"
-msgstr "親"
-
-#. translators: %s: branch
-#: includes/class-client.php:227
-#, php-format
-msgid "This site connects as a branch user, so it can use only its own branch %s."
-msgstr "このサイトはブランチのユーザーでつないでいるので、自分のブランチ %s だけを使えます。"
-
-#. translators: 1: parent, 2: row id such as ID=4
-#: includes/class-admin.php:819
-#, php-format
-msgid "%1$s now (%2$s)"
-msgstr "今の %1$s（%2$s）"
-
-#: includes/class-admin.php:1248
-msgid "Undo restores the tables to just before the operation. Anything written to those tables after it is lost too. To undo later, restore to that time from Time travel."
-msgstr "取り消すと、その表を操作の直前の状態に戻します。操作の後にその表に書き込んだものも失われます。後から取り消すときは、タイムトラベルの画面で、操作の前の時刻に復元します。"
-
-#: includes/class-admin.php:803
-msgid "This table has no primary key, so its rows are named by a hidden row ID that SQL cannot look up. Only the current values of the conflicting columns are shown."
-msgstr "この表には主キーがないので、行は SQL で引けない見えない行 ID で呼ばれます。競合した列の今の値だけを出します。"
-
-#: includes/class-admin.php:804
-#: includes/class-admin.php:1051
-#: includes/class-client.php:619
-msgid "This table has no primary key, so its rows are named by a hidden row ID that SQL cannot look up. A single row cannot be shown."
-msgstr "この表には主キーがないので、行は SQL で引けない見えない行 ID で呼ばれます。1 行を出すことはできません。"
-
-#: includes/class-admin.php:165
-msgid "Dry run: the sync would succeed. Nothing was written."
-msgstr "空打ち: 取り込みは成功します。何も書いていません。"
-
-#: includes/class-admin.php:165
-msgid "Dry run: nothing to pull in from the parent."
-msgstr "空打ち: 親から取り込むものはありません。"
-
-#. translators: 1: parent branch, 2: branch
-#: includes/class-admin.php:172
-#, php-format
-msgid "Pulled the changes of %1$s into %2$s."
-msgstr "%1$s の変更を %2$s に取り込みました。"
-
-#. translators: 1: parent branch, 2: branch
-#: includes/class-admin.php:172
-msgid "Nothing to pull in from the parent."
-msgstr "親から取り込むものはありません。"
-
-#: includes/class-admin.php:326
-msgid "Both sides changed the same rows. Choose which side the conflicts keep and pull in again, or make those rows on the branch equal to the parent."
-msgstr "両側で同じ行を変えています。競合した列でどちらを採るかを選んで取り込み直すか、ブランチのその行を親と同じ値に直してください。"
-
-#: includes/class-admin.php:327
-msgid "Run the WordPress database upgrade on both sides before pulling in."
-msgstr "取り込む前に、両側で WordPress のデータベースの更新を済ませてください。"
-
-#: includes/class-admin.php:328
-msgid "A table definition differs between the branch and the parent. Run the same plugin update (or ALTER TABLE) on the branch first."
-msgstr "ブランチと親で定義の違う表があります。先にブランチでも同じプラグインの更新（か ALTER TABLE）をしてください。"
-
-#: includes/class-admin.php:337
-msgid "Rows added on both sides with the same ID can only take the parent. Pull in with the parent kept for conflicts."
-msgstr "両側で同じ ID で足された行は、親の側しか採れません。競合した列は親の値を採るにして取り込んでください。"
-
-#. translators: %s: parent
-#: includes/class-admin.php:571
-#, php-format
-msgid "Pull in changes from %s"
-msgstr "%s の変更を取り込む"
-
-#: includes/class-admin.php:575
-msgid "Pulling in clears the resolutions recorded on this branch. Decide the conflicts again before merging."
-msgstr "取り込むと、このブランチで記録した解決は消えます。マージの前に、競合をもう一度決めてください。"
-
-#. translators: 1: parent, 2: branch
-#: includes/class-admin.php:578
-#, php-format
-msgid "Pull in the changes of %1$s into %2$s?"
-msgstr "%1$s の変更を %2$s に取り込みますか？"
-
-#: includes/class-admin.php:580
-msgid "When both sides changed the same column"
-msgstr "両側で同じ列を変えていたら"
-
-#: includes/class-admin.php:581
-msgid "refuse (write nothing)"
-msgstr "拒否する（何も書かない）"
-
-#: includes/class-admin.php:582
-msgid "keep the branch"
-msgstr "ブランチの値を残す"
-
-#: includes/class-admin.php:583
-msgid "take the parent"
-msgstr "親の値を採る"
-
-#: includes/class-admin.php:587
-msgid "Pull in"
-msgstr "取り込む"
-
-#: includes/class-admin.php:1546
-msgid "synced"
-msgstr "取り込んだ"
-
-#: includes/class-client.php:369
-msgid "Choose branch or parent for the conflicts."
-msgstr "競合には branch か parent を選んでください。"
-
-#. translators: 1: number, 2: branch
-#: includes/class-admin.php:246
-#, php-format
-msgid "Rebuilt %1$s index on %2$s."
-msgid_plural "Rebuilt %1$s indexes on %2$s."
-msgstr[0] "%2$s のインデックスを %1$s 個作り直しました。"
-
-#. translators: %s: branch
-#: includes/class-admin.php:248
-#, php-format
-msgid "%s has no indexes to rebuild."
-msgstr "%s には作り直すインデックスがありません。"
-
-#: includes/class-admin.php:1148
-msgid "Rebuild old indexes"
-msgstr "古いインデックスの作り直し"
-
-#: includes/class-admin.php:1153
-msgid "Rebuild"
-msgstr "作り直す"
-
-#: includes/class-admin.php:1571
-msgid "Index"
-msgstr "インデックス"
-
-#. Plugin URI of the plugin
-#: heimdb.php
-msgid "https://github.com/tsukinowasha/heimdb-plugin"
-msgstr "https://github.com/tsukinowasha/heimdb-plugin"
-
-#: includes/class-admin.php:1149
-msgid "Indexes on DECIMAL, FLOAT, DOUBLE, ENUM, SET and BIT columns made by older HeimDB versions have no entries and read the whole table each time (e.g. WooCommerce's wc_product_meta_lookup). HeimDB rebuilds main's in the background after it starts; rebuild branches and anything it skipped here. Writes to the branch wait while it runs."
-msgstr "古い HeimDB で作った、DECIMAL、FLOAT、DOUBLE、ENUM、SET、BIT の列のインデックスは、エントリを持たず、引くたびに表の全件を読みます（WooCommerce の wc_product_meta_lookup など）。main のものは HeimDB が起動の後に裏で作り直します。ブランチと、裏の処理が飛ばしたものは、ここで作り直します。作り直す間、そのブランチへの書き込みは待たされます。"
-
-#: includes/class-admin.php:1182
-msgid "On a staging site, keep connecting with the user of the branch, and start HeimDB with the flag below. The user needs the EXECUTE privilege on the branch database, which GRANT ALL includes."
-msgstr "ステージングのサイトは、ブランチのユーザーでつないだまま、HeimDB を次のフラグで起動してください。ユーザーには、ブランチのデータベースの EXECUTE 権限が要ります（GRANT ALL に含まれます）。"
+msgid "Cannot read the row id \"%s\"."
+msgstr "行の名前「%s」を読めません。"
 
 #. translators: %s: database user
-#: includes/class-client.php:817
+#: includes/class-client.php:835
 #, php-format
 msgid "This site connects to HeimDB as %s, a user of this branch only. To see the diff, resolve conflicts and restore from this site, start HeimDB with -branch-procedures. Merging and managing branches are done from the production site."
 msgstr "このサイトは、このブランチだけを使えるユーザー %s で HeimDB につないでいます。このサイトから差分を見て、競合を解決し、復元するには、HeimDB を -branch-procedures で起動してください。マージとブランチの管理は、本番のサイトから行います。"
 
-#: includes/class-admin.php:317
-msgid "Merge or give up the branches and delete them, remove the pattern, then create the branches again."
-msgstr "ブランチをマージするか、あきらめて消し、パターンを消してから、ブランチを作り直してください。"
+#: includes/class-time.php:27
+msgid "Time is empty."
+msgstr "時刻が空です。"
 
-#. translators: %s: parent
-#: includes/class-admin.php:573
+#. translators: %s: the time the user typed
+#: includes/class-time.php:35
 #, php-format
-msgid "Brings the latest of %s into this branch in one commit, such as other branches merged while this one was in review. Changes on this branch that were not merged are kept. Comments, users, environment options (siteurl, home, ...), tables excluded from merges and files are not copied; to get the comments and users, recreate the branch (HeimDB 0.3.1 and earlier copy comments and users)."
-msgstr "%s の最新（このブランチの検証中にマージされたほかのブランチなど）を、1 回のコミットでこのブランチに取り込みます。このブランチのまだマージしていない変更は残ります。コメント、ユーザー、環境ごとのオプション（siteurl、home など）、マージから外した表、ファイルは写しません。コメントとユーザーが要るなら、ブランチを作り直してください（HeimDB 0.3.1 以前は、コメントとユーザーを写します）。"
-
-#: includes/class-admin.php:1127
-msgid "Rebuildable tables such as search indexes (e.g. wp_yoast_%). Merges leave them as they are on the parent. A pattern can be removed only when there are no branches (HeimDB 0.3.1 and earlier do not refuse it, but a later merge of a remaining branch can write old values over the parent)."
-msgstr "検索の索引など、作り直せる表（例: wp_yoast_%）。マージでは親の表をそのまま残します。パターンは、ブランチがないときだけ消せます（HeimDB 0.3.1 以前は拒否しませんが、残っているブランチを後でマージすると、親を古い値で上書きすることがあります）。"
-
-#: includes/class-admin.php:1553
-msgid "not synced"
-msgstr "取り込まない"
+msgid "Cannot read the time \"%s\"."
+msgstr "時刻「%s」を読めません。"

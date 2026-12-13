@@ -1,6 +1,6 @@
 name: Deploy to WordPress.org
 
-# GitHub でリリース（タグ 0.3.2 など。プレリリースは除く）を公開すると、WordPress.org の SVN の trunk と tags/<版> に配る。
+# GitHub でリリース（タグ 0.3.4 など。プレリリースは除く）を公開すると、WordPress.org の SVN の trunk と tags/<版> に配る。
 # 配るファイルは .distignore で決める。一覧に出す画像（アイコン、バナー）は .wordpress-org/ に置く。
 # リポジトリの secrets に SVN_USERNAME（WordPress.org のユーザー名）と SVN_PASSWORD（プロフィールの Account & Security で作る
 # SVN 用のパスワード。ログインのパスワードではない）が要る。最初の版は ZIP で申請し、承認されてから使う（slug は heimdb）。

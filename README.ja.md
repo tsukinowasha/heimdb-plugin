@@ -102,6 +102,8 @@ wp heimdb rebuild-indexes [<branch>]         # エントリのない古いイン
 
 `sync` は、コメントとユーザーを写さない（親で変わっていれば、結果にその表が `not synced` として出る）。要るなら、ブランチの変更をマージするかあきらめて、ブランチを作り直す。HeimDB 0.3.1 以前は写す。
 
+マルチサイトでは、サブサイトもメインのサイトと同じ規則でマージする（HeimDB 0.3.3 から。0.3.2 までは、サブサイトの表をふつうの表としてマージする）。サブサイトの作成と削除は本番で行う。ブランチで作ったサブサイトや消したサブサイトはマージしない（`subsite not merged`）。ブランチで消したサブサイトは、取り込みでも戻らない（`subsite not synced`）。本番で作ったサブサイトは、取り込みで本番のドメインと URL のまま写るので、ブランチで `wp_blogs` のドメインと、`siteurl`、`home` のオプションを書き換える。`wp_sitemeta` の行は `site_id` と `meta_key` で名前を付ける（`site_id=1,meta_key=site_admins`）。
+
 `exclude remove` は、ブランチがある間は拒否される（`[51011]`）。ブランチをマージするかあきらめて消し、パターンを消してから、ブランチを作り直す。HeimDB 0.3.1 以前は拒否しないが、マージか取り込みをしたことのあるブランチを後でマージすると、親を古い値で上書きすることがある。そうしてパターンを消したなら、そのブランチはマージの前に作り直す。
 
 `backup` は HeimDB の `-backup-dir` の下に書く。`-backup-dir` を `-data` の中（Docker なら `/data/backups`）に置くと、バックアップはファイルをハードリンクするのですぐ終わる（HeimDB 0.3.1 から）。
@@ -152,11 +154,11 @@ docker run --rm -v "$PWD:/app:ro" wordpress:cli-php8.4 sh /app/tests/i18n-check.
 
 ステージングのサイト（http://localhost:8091）は、ブランチ staging にユーザー staging でつなぐ（`dev/wp heimdb branch create staging`、`dev/wp heimdb branch grant staging staging --password=staging-secret` の後に `docker compose -f dev/compose.yaml --profile staging up -d`）。開発環境の HeimDB は `HEIMDB_BRANCH_PROCEDURES=1` で動く。
 
-開発環境の HeimDB は既定で 0.3.2。ほかのバージョンは `HEIMDB_VERSION=0.3.0 docker compose -f dev/compose.yaml up -d` で立て、`tests/e2e.sh` も同じ `HEIMDB_VERSION` で流す（そのバージョンにない機能の確かめは飛ばす）。
+開発環境の HeimDB は既定で 0.3.4。ほかのバージョンは `HEIMDB_VERSION=0.3.0 docker compose -f dev/compose.yaml up -d` で立て、`tests/e2e.sh` も同じ `HEIMDB_VERSION` で流す（そのバージョンにない機能の確かめは飛ばす）。
 
-GitHub Actions（`.github/workflows/ci.yml`）は、push と pull request で、この 3 つ（単体テストは PHP 8.2、8.4、8.5 で、E2E は HeimDB 0.3.0、0.3.1、0.3.2 で）を流す。
+GitHub Actions（`.github/workflows/ci.yml`）は、push と pull request で、この 3 つ（単体テストは PHP 8.2、8.4、8.5 で、E2E は HeimDB 0.3.0、0.3.1、0.3.2、0.3.3、0.3.4 で）を流す。
 
-リリースするときは、`heimdb.php`（`Version` のヘッダーと `HEIMDB_PLUGIN_VERSION`）と `readme.txt`（`Stable tag` と変更履歴）の版を上げてから、版をタグ（`0.3.2`）にした GitHub のリリースを公開する。`.github/workflows/deploy.yml` が版のそろいを確かめて、WordPress.org のプラグインディレクトリに配る（secrets の `SVN_USERNAME` は WordPress.org のユーザー名、`SVN_PASSWORD` はプロフィールの Account & Security で作る SVN 用のパスワードで、ログインのパスワードではない）。最初の版は ZIP で申請し、承認されてからこのワークフローを使う。SVN にある版は配り直さないので、`readme.txt` だけを直すときも版を上げる。プラグインディレクトリに配らないファイルは `.distignore` に、アイコンとバナーは `.wordpress-org/` に置く。
+リリースするときは、`heimdb.php`（`Version` のヘッダーと `HEIMDB_PLUGIN_VERSION`）と `readme.txt`（`Stable tag` と変更履歴）の版を上げてから、版をタグ（`0.3.4`）にした GitHub のリリースを公開する。`.github/workflows/deploy.yml` が版のそろいを確かめて、WordPress.org のプラグインディレクトリに配る（secrets の `SVN_USERNAME` は WordPress.org のユーザー名、`SVN_PASSWORD` はプロフィールの Account & Security で作る SVN 用のパスワードで、ログインのパスワードではない）。最初の版は ZIP で申請し、承認されてからこのワークフローを使う。SVN にある版は配り直さないので、`readme.txt` だけを直すときも版を上げる。プラグインディレクトリに配らないファイルは `.distignore` に、アイコンとバナーは `.wordpress-org/` に置く。
 
 翻訳（日本語）は `languages/` にある。`heimdb-ja.po` が元で、`.mo` と `.l10n.php`（WordPress 6.5 から）はそこから作る。HeimDB の結果の語（`changed`、`restore rows` などの状態）は画面で訳すが、`detail` の説明文は HeimDB の原文のまま出す。文言を変えたら、次で作り直す。
 

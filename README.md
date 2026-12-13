@@ -102,6 +102,8 @@ Commands that print tables accept `--format=json` and the like. HeimDB errors ar
 
 `sync` does not copy comments and users (the result lists those tables as `not synced` if they changed on the parent); to get them, merge or give up the branch's changes and recreate it. HeimDB 0.3.1 and earlier copy them.
 
+On a multisite network, each subsite follows the main site's rules (since HeimDB 0.3.3; 0.3.2 and earlier merge subsite tables as ordinary tables). Create and delete subsites on production: a subsite created or deleted on a branch is not merged (`subsite not merged`), and a sync does not bring back a subsite the branch deleted (`subsite not synced`). A sync copies a subsite created on production with production's domain and URLs; rewrite its domain in `wp_blogs` and its `siteurl` and `home` options on the branch. Rows of `wp_sitemeta` are named by `site_id` and `meta_key` (`site_id=1,meta_key=site_admins`).
+
 `exclude remove` is refused (`[51011]`) while there are branches: merge or give up the branches, delete them, remove the pattern, then create them again. HeimDB 0.3.1 and earlier do not refuse it, but a later merge of a branch that was merged or synced before can write old values over the parent. If a pattern was removed that way, recreate the branch before merging it.
 
 `backup` writes under HeimDB's `-backup-dir`. With `-backup-dir` inside `-data` (`/data/backups` in Docker), a backup hard-links the files and finishes at once (since HeimDB 0.3.1).
@@ -152,11 +154,11 @@ docker run --rm -v "$PWD:/app:ro" wordpress:cli-php8.4 sh /app/tests/i18n-check.
 
 The staging site (http://localhost:8091) connects to the branch staging as the user staging (run `dev/wp heimdb branch create staging` and `dev/wp heimdb branch grant staging staging --password=staging-secret`, then `docker compose -f dev/compose.yaml --profile staging up -d`). HeimDB in the dev environment runs with `HEIMDB_BRANCH_PROCEDURES=1`.
 
-The dev environment runs HeimDB 0.3.2 by default. For another version, start it with `HEIMDB_VERSION=0.3.0 docker compose -f dev/compose.yaml up -d` and run `tests/e2e.sh` with the same `HEIMDB_VERSION` (checks for features that version lacks are skipped).
+The dev environment runs HeimDB 0.3.4 by default. For another version, start it with `HEIMDB_VERSION=0.3.0 docker compose -f dev/compose.yaml up -d` and run `tests/e2e.sh` with the same `HEIMDB_VERSION` (checks for features that version lacks are skipped).
 
-GitHub Actions (`.github/workflows/ci.yml`) runs these three on push and pull request (unit tests on PHP 8.2, 8.4 and 8.5; E2E on HeimDB 0.3.0, 0.3.1 and 0.3.2).
+GitHub Actions (`.github/workflows/ci.yml`) runs these three on push and pull request (unit tests on PHP 8.2, 8.4 and 8.5; E2E on HeimDB 0.3.0, 0.3.1, 0.3.2, 0.3.3 and 0.3.4).
 
-To release, bump the version in `heimdb.php` (the `Version` header and `HEIMDB_PLUGIN_VERSION`) and `readme.txt` (`Stable tag` and the changelog), then publish a GitHub release with the version as its tag (`0.3.2`). `.github/workflows/deploy.yml` checks that they match and deploys to the WordPress.org plugin directory (the `SVN_USERNAME` secret is the WordPress.org username, and `SVN_PASSWORD` is the SVN password made under Account & Security in the profile, not the login password). The first version is submitted as a ZIP; the workflow is used after it is approved. A version that is already in SVN is not deployed again, so bump the version even for a change to `readme.txt` only. `.distignore` lists the files left out of the plugin directory; icons and banners go in `.wordpress-org/`.
+To release, bump the version in `heimdb.php` (the `Version` header and `HEIMDB_PLUGIN_VERSION`) and `readme.txt` (`Stable tag` and the changelog), then publish a GitHub release with the version as its tag (`0.3.4`). `.github/workflows/deploy.yml` checks that they match and deploys to the WordPress.org plugin directory (the `SVN_USERNAME` secret is the WordPress.org username, and `SVN_PASSWORD` is the SVN password made under Account & Security in the profile, not the login password). The first version is submitted as a ZIP; the workflow is used after it is approved. A version that is already in SVN is not deployed again, so bump the version even for a change to `readme.txt` only. `.distignore` lists the files left out of the plugin directory; icons and banners go in `.wordpress-org/`.
 
 Translations (Japanese) are in `languages/`. `heimdb-ja.po` is the source; `.mo` and `.l10n.php` (WordPress 6.5 and later) are built from it. Words in HeimDB's results (statuses such as `changed` and `restore rows`) are translated on screen, but the `detail` text is shown as HeimDB returns it. After changing strings, rebuild them:
 

@@ -4,7 +4,7 @@ Tags: staging, database, branch, merge, restore
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.3.2
+Stable tag: 0.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,8 @@ Branches, diffs, conflict resolution, merges, time travel and restores of the He
 * One-click undo right after a merge, sync or restore
 * Tables excluded from merges, backups, GC, rebuilding old indexes, and `heimdb_status`
 * Hooks before and after merges, syncs, restores and branch changes
+
+On a multisite network (HeimDB 0.3.3 and later), create and delete subsites on production: a subsite created or deleted on a branch is not merged.
 
 A staging site points WordPress at a branch database (such as `wordpress@staging`). It can diff its own branch, resolve conflicts one row at a time, and restore, as a branch-only user. Merging and everything else is done from the production site.
 
@@ -67,6 +69,9 @@ Yes. The notice after a merge, sync or restore has an undo button, and wp-cli pr
 `wp heimdb branch`, `diff`, `resolve`, `merge`, `sync`, `changes`, `row`, `restore`, `exclude`, `status`, `backup`, `gc` and `rebuild-indexes`. See `wp help heimdb`.
 
 == Changelog ==
+
+= 0.3.4 =
+* Support HeimDB 0.3.3 and 0.3.4: on multisite, show the `subsite not merged` and `subsite not synced` statuses, and read rows of `wp_sitemeta` named by `site_id` and `meta_key`.
 
 = 0.3.2 =
 * Support HeimDB 0.3.2: sync does not copy comments and users, and removing a pattern from the tables excluded from merges is refused while there are branches.

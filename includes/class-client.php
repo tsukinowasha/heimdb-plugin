@@ -621,7 +621,7 @@ class Client {
 		$database = (string) $this->branch( $branch )['database'];
 		$columns  = $this->columns( $database, $table );
 		$where    = array();
-		foreach ( self::parse_row_id( $id, $columns, $this->primary_key( $database, $table ) ) as $column => $value ) {
+		foreach ( self::parse_row_id( $id, $columns, self::row_key_columns( $id, $columns, $this->primary_key( $database, $table ) ) ) as $column => $value ) {
 			$where[] = self::quote_identifier( $column ) . ' = ' . $this->quote( $value );
 		}
 		$sql = 'SELECT * FROM ' . self::quote_identifier( $database ) . '.' . self::quote_identifier( $table )
@@ -674,7 +674,25 @@ class Client {
 	}
 
 	/**
-	 * 行の名前（`ID=12`、複数列の主キーなら `a=1,b=x`、wp_options は `option_name=blogname`）を、列と値にする。
+	 * 行の名前を区切る手がかりにする列（parse_row_id の $key_columns）。ふつうは主キー。HeimDB 0.3.3 からは、マルチサイトの
+	 * wp_sitemeta の行を、主キー（meta_id）ではなく `site_id=1,meta_key=site_admins` で名前を付ける。
+	 *
+	 * @param string[] $columns     テーブルの列。
+	 * @param string[] $primary_key 主キーの列。
+	 * @return string[]
+	 */
+	public static function row_key_columns( string $id, array $columns, array $primary_key ): array {
+		$lower = array_map( 'strtolower', $columns );
+		if ( 0 === stripos( $id, 'site_id=' ) && in_array( 'site_id', $lower, true ) && in_array( 'meta_key', $lower, true )
+			&& ! in_array( 'site_id', array_map( 'strtolower', $primary_key ), true ) ) {
+			return array( 'site_id', 'meta_key' );
+		}
+		return $primary_key;
+	}
+
+	/**
+	 * 行の名前（`ID=12`、複数列の主キーなら `a=1,b=x`、wp_options は `option_name=blogname`、マルチサイトの wp_sitemeta は
+	 * `site_id=1,meta_key=site_admins`）を、列と値にする。
 	 * 値は引用されていないので、主キーの次の列の名前（`,b=`）を手がかりに区切る。主キーの最後の列と、主キーでない列
 	 * （`option_name`）の値は、残りすべて（値に `,b=` があっても区切らない）。
 	 *

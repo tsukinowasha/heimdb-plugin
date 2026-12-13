@@ -32,6 +32,14 @@ $multi = array( 'a', 'b', 'v' );
 check( 'two-column key', Client::parse_row_id( 'a=1,b=x,y', $multi, array( 'a', 'b' ) ), array( 'a' => '1', 'b' => 'x,y' ) );
 check( 'last key column keeps ",a="', Client::parse_row_id( 'a=1,b=x,a=2', $multi, array( 'a', 'b' ) ), array( 'a' => '1', 'b' => 'x,a=2' ) );
 check( 'non-key column keeps ",<key>="', Client::parse_row_id( 'option_name=x,option_id=3', $options, array( 'option_id' ) ), array( 'option_name' => 'x,option_id=3' ) );
+// HeimDB 0.3.3 から、マルチサイトの wp_sitemeta は site_id と meta_key で名前を付ける（主キーは meta_id）
+$sitemeta = array( 'meta_id', 'site_id', 'meta_key', 'meta_value' );
+check( 'wp_sitemeta key columns', Client::row_key_columns( 'site_id=1,meta_key=site_admins', $sitemeta, array( 'meta_id' ) ), array( 'site_id', 'meta_key' ) );
+check( 'wp_sitemeta by site_id and meta_key', Client::parse_row_id( 'site_id=1,meta_key=site_admins', $sitemeta, Client::row_key_columns( 'site_id=1,meta_key=site_admins', $sitemeta, array( 'meta_id' ) ) ), array( 'site_id' => '1', 'meta_key' => 'site_admins' ) );
+check( 'wp_sitemeta meta_key keeps ",site_id="', Client::parse_row_id( 'site_id=2,meta_key=a,site_id=3', $sitemeta, Client::row_key_columns( 'site_id=2,meta_key=a,site_id=3', $sitemeta, array( 'meta_id' ) ) ), array( 'site_id' => '2', 'meta_key' => 'a,site_id=3' ) );
+check( 'wp_sitemeta by meta_id (0.3.2 and earlier)', Client::row_key_columns( 'meta_id=5', $sitemeta, array( 'meta_id' ) ), array( 'meta_id' ) );
+check( 'site_id in the primary key', Client::row_key_columns( 'site_id=1,x=2', array( 'site_id', 'x' ), array( 'site_id', 'x' ) ), array( 'site_id', 'x' ) );
+
 foreach ( array( 'nope', 'ID', 'missing=1', '' ) as $bad ) {
 	try {
 		Client::parse_row_id( $bad, $posts, array( 'ID' ) );
